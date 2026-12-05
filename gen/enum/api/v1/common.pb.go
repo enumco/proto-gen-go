@@ -8,8 +8,10 @@ package apiv1
 
 import (
 	_ "github.com/google/gnostic/openapiv3"
+	code "google.golang.org/genproto/googleapis/rpc/code"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -22,278 +24,350 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ResourceStatus int32
+// ResourceState is CREATING until the resource is in effect for the first
+// time, then READY, also while a later change is not in effect yet (see
+// `reconciling`), and DELETING once a delete was requested.
+type ResourceState int32
 
 const (
-	ResourceStatus_RESOURCE_STATUS_UNSPECIFIED  ResourceStatus = 0
-	ResourceStatus_RESOURCE_STATUS_PROVISIONING ResourceStatus = 1
-	ResourceStatus_RESOURCE_STATUS_READY        ResourceStatus = 2
-	ResourceStatus_RESOURCE_STATUS_FAILED       ResourceStatus = 3
-	ResourceStatus_RESOURCE_STATUS_DELETING     ResourceStatus = 4
+	ResourceState_RESOURCE_STATE_UNSPECIFIED ResourceState = 0
+	ResourceState_RESOURCE_STATE_CREATING    ResourceState = 1
+	ResourceState_RESOURCE_STATE_READY       ResourceState = 2
+	ResourceState_RESOURCE_STATE_DELETING    ResourceState = 3
 )
 
-// Enum value maps for ResourceStatus.
+// Enum value maps for ResourceState.
 var (
-	ResourceStatus_name = map[int32]string{
-		0: "RESOURCE_STATUS_UNSPECIFIED",
-		1: "RESOURCE_STATUS_PROVISIONING",
-		2: "RESOURCE_STATUS_READY",
-		3: "RESOURCE_STATUS_FAILED",
-		4: "RESOURCE_STATUS_DELETING",
+	ResourceState_name = map[int32]string{
+		0: "RESOURCE_STATE_UNSPECIFIED",
+		1: "RESOURCE_STATE_CREATING",
+		2: "RESOURCE_STATE_READY",
+		3: "RESOURCE_STATE_DELETING",
 	}
-	ResourceStatus_value = map[string]int32{
-		"RESOURCE_STATUS_UNSPECIFIED":  0,
-		"RESOURCE_STATUS_PROVISIONING": 1,
-		"RESOURCE_STATUS_READY":        2,
-		"RESOURCE_STATUS_FAILED":       3,
-		"RESOURCE_STATUS_DELETING":     4,
+	ResourceState_value = map[string]int32{
+		"RESOURCE_STATE_UNSPECIFIED": 0,
+		"RESOURCE_STATE_CREATING":    1,
+		"RESOURCE_STATE_READY":       2,
+		"RESOURCE_STATE_DELETING":    3,
 	}
 )
 
-func (x ResourceStatus) Enum() *ResourceStatus {
-	p := new(ResourceStatus)
+func (x ResourceState) Enum() *ResourceState {
+	p := new(ResourceState)
 	*p = x
 	return p
 }
 
-func (x ResourceStatus) String() string {
+func (x ResourceState) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (ResourceStatus) Descriptor() protoreflect.EnumDescriptor {
+func (ResourceState) Descriptor() protoreflect.EnumDescriptor {
 	return file_enum_api_v1_common_proto_enumTypes[0].Descriptor()
 }
 
-func (ResourceStatus) Type() protoreflect.EnumType {
+func (ResourceState) Type() protoreflect.EnumType {
 	return &file_enum_api_v1_common_proto_enumTypes[0]
 }
 
-func (x ResourceStatus) Number() protoreflect.EnumNumber {
+func (x ResourceState) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Use ResourceStatus.Descriptor instead.
-func (ResourceStatus) EnumDescriptor() ([]byte, []int) {
+// Deprecated: Use ResourceState.Descriptor instead.
+func (ResourceState) EnumDescriptor() ([]byte, []int) {
 	return file_enum_api_v1_common_proto_rawDescGZIP(), []int{0}
 }
 
-type PageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
+type ChangeAction int32
 
-func (x *PageRequest) Reset() {
-	*x = PageRequest{}
-	mi := &file_enum_api_v1_common_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
+const (
+	ChangeAction_CHANGE_ACTION_UNSPECIFIED ChangeAction = 0
+	ChangeAction_CHANGE_ACTION_CREATE      ChangeAction = 1
+	ChangeAction_CHANGE_ACTION_UPDATE      ChangeAction = 2
+	ChangeAction_CHANGE_ACTION_DELETE      ChangeAction = 3
+)
 
-func (x *PageRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PageRequest) ProtoMessage() {}
-
-func (x *PageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_common_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+// Enum value maps for ChangeAction.
+var (
+	ChangeAction_name = map[int32]string{
+		0: "CHANGE_ACTION_UNSPECIFIED",
+		1: "CHANGE_ACTION_CREATE",
+		2: "CHANGE_ACTION_UPDATE",
+		3: "CHANGE_ACTION_DELETE",
 	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PageRequest.ProtoReflect.Descriptor instead.
-func (*PageRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_common_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *PageRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
+	ChangeAction_value = map[string]int32{
+		"CHANGE_ACTION_UNSPECIFIED": 0,
+		"CHANGE_ACTION_CREATE":      1,
+		"CHANGE_ACTION_UPDATE":      2,
+		"CHANGE_ACTION_DELETE":      3,
 	}
-	return 0
+)
+
+func (x ChangeAction) Enum() *ChangeAction {
+	p := new(ChangeAction)
+	*p = x
+	return p
 }
 
-func (x *PageRequest) GetPageToken() string {
-	if x != nil {
-		return x.PageToken
-	}
-	return ""
+func (x ChangeAction) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-type PageResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	NextPageToken string                 `protobuf:"bytes,1,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
-	TotalCount    int32                  `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+func (ChangeAction) Descriptor() protoreflect.EnumDescriptor {
+	return file_enum_api_v1_common_proto_enumTypes[1].Descriptor()
 }
 
-func (x *PageResponse) Reset() {
-	*x = PageResponse{}
-	mi := &file_enum_api_v1_common_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
+func (ChangeAction) Type() protoreflect.EnumType {
+	return &file_enum_api_v1_common_proto_enumTypes[1]
 }
 
-func (x *PageResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
+func (x ChangeAction) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
 }
 
-func (*PageResponse) ProtoMessage() {}
-
-func (x *PageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_common_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PageResponse.ProtoReflect.Descriptor instead.
-func (*PageResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use ChangeAction.Descriptor instead.
+func (ChangeAction) EnumDescriptor() ([]byte, []int) {
 	return file_enum_api_v1_common_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *PageResponse) GetNextPageToken() string {
+// ResourceError is why the last change failed or is not in effect yet.
+type ResourceError struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Code  code.Code              `protobuf:"varint,1,opt,name=code,proto3,enum=google.rpc.Code" json:"code,omitempty"`
+	// A value of `enum.reason.v1.Reason` without the `REASON_` prefix.
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	OccurredAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourceError) Reset() {
+	*x = ResourceError{}
+	mi := &file_enum_api_v1_common_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceError) ProtoMessage() {}
+
+func (x *ResourceError) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_common_proto_msgTypes[0]
 	if x != nil {
-		return x.NextPageToken
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceError.ProtoReflect.Descriptor instead.
+func (*ResourceError) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_common_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ResourceError) GetCode() code.Code {
+	if x != nil {
+		return x.Code
+	}
+	return code.Code(0)
+}
+
+func (x *ResourceError) GetReason() string {
+	if x != nil {
+		return x.Reason
 	}
 	return ""
 }
 
-func (x *PageResponse) GetTotalCount() int32 {
+func (x *ResourceError) GetOccurredAt() *timestamppb.Timestamp {
 	if x != nil {
-		return x.TotalCount
+		return x.OccurredAt
 	}
-	return 0
+	return nil
+}
+
+// ResourceChange is one resource a request creates, updates or deletes.
+type ResourceChange struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId    string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	ParentId      string                 `protobuf:"bytes,2,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Action        ChangeAction           `protobuf:"varint,4,opt,name=action,proto3,enum=enum.api.v1.ChangeAction" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourceChange) Reset() {
+	*x = ResourceChange{}
+	mi := &file_enum_api_v1_common_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourceChange) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourceChange) ProtoMessage() {}
+
+func (x *ResourceChange) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_common_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourceChange.ProtoReflect.Descriptor instead.
+func (*ResourceChange) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_common_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ResourceChange) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *ResourceChange) GetParentId() string {
+	if x != nil {
+		return x.ParentId
+	}
+	return ""
+}
+
+func (x *ResourceChange) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ResourceChange) GetAction() ChangeAction {
+	if x != nil {
+		return x.Action
+	}
+	return ChangeAction_CHANGE_ACTION_UNSPECIFIED
 }
 
 var File_enum_api_v1_common_proto protoreflect.FileDescriptor
 
 const file_enum_api_v1_common_proto_rawDesc = "" +
 	"\n" +
-	"\x18enum/api/v1/common.proto\x12\venum.api.v1\x1a\x1bopenapiv3/annotations.proto\"I\n" +
-	"\vPageRequest\x12\x1b\n" +
-	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
-	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"W\n" +
-	"\fPageResponse\x12&\n" +
-	"\x0fnext_page_token\x18\x01 \x01(\tR\rnextPageToken\x12\x1f\n" +
-	"\vtotal_count\x18\x02 \x01(\x05R\n" +
-	"totalCount*\xa8\x01\n" +
-	"\x0eResourceStatus\x12\x1f\n" +
-	"\x1bRESOURCE_STATUS_UNSPECIFIED\x10\x00\x12 \n" +
-	"\x1cRESOURCE_STATUS_PROVISIONING\x10\x01\x12\x19\n" +
-	"\x15RESOURCE_STATUS_READY\x10\x02\x12\x1a\n" +
-	"\x16RESOURCE_STATUS_FAILED\x10\x03\x12\x1c\n" +
-	"\x18RESOURCE_STATUS_DELETING\x10\x04B\xef\f\xbaG\xaf\f\x1a\x15\n" +
-	"\x13https://api.enum.co*\x83\f\n" +
-	"\xa3\x01\n" +
-	"\xa0\x01\n" +
-	"\x05Error\x12\x96\x01\n" +
-	"\x93\x01\xca\x01\x06object\xfa\x01\x86\x01\n" +
+	"\x18enum/api/v1/common.proto\x12\venum.api.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x15google/rpc/code.proto\x1a\x1bopenapiv3/annotations.proto\"\x8a\x01\n" +
+	"\rResourceError\x12$\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x10.google.rpc.CodeR\x04code\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12;\n" +
+	"\voccurred_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"occurredAt\"\x95\x01\n" +
+	"\x0eResourceChange\x12\x1f\n" +
+	"\vresource_id\x18\x01 \x01(\tR\n" +
+	"resourceId\x12\x1b\n" +
+	"\tparent_id\x18\x02 \x01(\tR\bparentId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x121\n" +
+	"\x06action\x18\x04 \x01(\x0e2\x19.enum.api.v1.ChangeActionR\x06action*\x83\x01\n" +
+	"\rResourceState\x12\x1e\n" +
+	"\x1aRESOURCE_STATE_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17RESOURCE_STATE_CREATING\x10\x01\x12\x18\n" +
+	"\x14RESOURCE_STATE_READY\x10\x02\x12\x1b\n" +
+	"\x17RESOURCE_STATE_DELETING\x10\x03*{\n" +
+	"\fChangeAction\x12\x1d\n" +
+	"\x19CHANGE_ACTION_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14CHANGE_ACTION_CREATE\x10\x01\x12\x18\n" +
+	"\x14CHANGE_ACTION_UPDATE\x10\x02\x12\x18\n" +
+	"\x14CHANGE_ACTION_DELETE\x10\x03B\xf7\x16\xbaG\xb7\x16\x1a\x15\n" +
+	"\x13https://api.enum.co*\x8b\x16\n" +
+	"\xed\x02\n" +
+	"\xea\x02\n" +
+	"\x05Error\x12\xe0\x02\n" +
+	"\xdd\x02\xca\x01\x06object\xfa\x01\xd0\x02\n" +
 	"L\n" +
 	"\x04code\x12D\n" +
 	"B\xca\x01\x06string\x92\x026Error code, such as `invalid_argument` or `not_found`.\n" +
-	"6\n" +
-	"\amessage\x12+\n" +
-	")\xca\x01\x06string\x92\x02\x1dHuman-readable error message.\x12\xb8\n" +
+	">\n" +
+	"\amessage\x123\n" +
+	"1\xca\x01\x06string\x92\x02%The reason, such as `QUOTA_EXCEEDED`.\n" +
+	"\xbf\x01\n" +
+	"\adetails\x12\xb3\x01\n" +
+	"\xb0\x01\xca\x01\x05array\xf2\x01\r\n" +
+	"\v\n" +
+	"\t\xca\x01\x06object\x92\x02\x94\x01`google.rpc.ErrorInfo` with the reason, domain `enum.co` and its values in `metadata`. `google.rpc.RetryInfo` when a retry after a given time helps.\x12\xf6\x12\n" +
+	"\xb5\x06\n" +
+	"\x0fInvalidArgument\x12\xa1\x06\n" +
+	"\x9e\x06\n" +
+	"\xe3\x05`invalid_argument`: a field is missing or invalid. Reasons: `INVALID_ARGUMENT` (the field is in `metadata.field`, the rule it breaks in `metadata.rule`), `VERIFICATION_CODE_INVALID`, `BUCKET_CONFIGURATION_INVALID`, `POLICY_DOCUMENT_INVALID`.\n" +
 	"\n" +
-	"\xb7\x01\n" +
-	"\x0fInvalidArgument\x12\xa3\x01\n" +
-	"\xa0\x01\n" +
-	"f`invalid_argument`: a field is missing or invalid.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `validation error: <field>: <reason>`\x1a6\n" +
+	"`failed_precondition`: the request does not fit the current state. Reasons: `DELETION_PROTECTED`, `CHILD_DELETION_PROTECTED`, `PARENT_DELETING`, `RESOURCE_DELETING`, `PARENT_NOT_READY`, `NOT_READY`, `NOT_CANCELLABLE`, `OPERATION_ENDED`, `NOT_EMPTY`, `REGION_NOT_AVAILABLE`, `EMAIL_NOT_VERIFIED`, `CAPTCHA_EXPIRED`, `ZONE_NOT_VERIFIED`, `DS_STILL_PUBLISHED`, `NAMESERVER_PAIR_UNAVAILABLE`, `NAMESERVERS_STILL_DELEGATED`, `ZONE_NAME_UNAVAILABLE`, `RECORD_SET_CONFLICT`, `CNAME_TARGET_NO_ADDRESSES`.\x1a6\n" +
 	"4\n" +
 	"\x10application/json\x12 \n" +
 	"\x1e\x12\x1c\n" +
 	"\x1a#/components/schemas/Error\n" +
-	"\xfe\x01\n" +
-	"\x0fUnauthenticated\x12\xea\x01\n" +
-	"\xe7\x01\n" +
-	"\xac\x01`unauthenticated`: the token is missing, invalid, or expired.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `missing authorization header`\n" +
-	"- `invalid authorization header format`\n" +
-	"- `authentication failed`\x1a6\n" +
-	"4\n" +
-	"\x10application/json\x12 \n" +
-	"\x1e\x12\x1c\n" +
-	"\x1a#/components/schemas/Error\n" +
-	"\xb8\x01\n" +
-	"\x10PermissionDenied\x12\xa3\x01\n" +
-	"\xa0\x01\n" +
-	"f`permission_denied`: the token has no access to this project or method.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `not authorized`\x1a6\n" +
-	"4\n" +
-	"\x10application/json\x12 \n" +
-	"\x1e\x12\x1c\n" +
-	"\x1a#/components/schemas/Error\n" +
-	"\x96\x01\n" +
-	"\bNotFound\x12\x89\x01\n" +
-	"\x86\x01\n" +
-	"L`not_found`: the resource does not exist.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `resource not found`\x1a6\n" +
-	"4\n" +
-	"\x10application/json\x12 \n" +
-	"\x1e\x12\x1c\n" +
-	"\x1a#/components/schemas/Error\n" +
-	"\xb2\x01\n" +
-	"\rAlreadyExists\x12\xa0\x01\n" +
-	"\x9d\x01\n" +
-	"c`already_exists`: a resource with this name already exists.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `resource already exists`\x1a6\n" +
-	"4\n" +
-	"\x10application/json\x12 \n" +
-	"\x1e\x12\x1c\n" +
-	"\x1a#/components/schemas/Error\n" +
-	"\xdc\x01\n" +
-	"\vRateLimited\x12\xcc\x01\n" +
-	"\xc9\x01\n" +
-	"\x8e\x01`resource_exhausted`: the token's rate limit is reached.\n" +
-	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `rate limit exceeded`: wait for the number of seconds in `Retry-After`.\x1a6\n" +
-	"4\n" +
-	"\x10application/json\x12 \n" +
-	"\x1e\x12\x1c\n" +
-	"\x1a#/components/schemas/Error\n" +
+	"\xa9\x01\n" +
+	"\x0fUnauthenticated\x12\x95\x01\n" +
 	"\x92\x01\n" +
-	"\bInternal\x12\x85\x01\n" +
-	"\x82\x01\n" +
-	"H`internal`: something failed on our side.\n" +
+	"X`unauthenticated`: the token is missing, invalid, or expired. Reason: `UNAUTHENTICATED`.\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\xb6\x01\n" +
+	"\x10PermissionDenied\x12\xa1\x01\n" +
+	"\x9e\x01\n" +
+	"d`permission_denied`: the token has no access to this project or method. Reason: `PERMISSION_DENIED`.\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\x86\x01\n" +
+	"\bNotFound\x12z\n" +
+	"x\n" +
+	">`not_found`: the resource does not exist. Reason: `NOT_FOUND`.\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\xe1\x03\n" +
+	"\bConflict\x12\xd4\x03\n" +
+	"\xd1\x03\n" +
+	"\x96\x03`already_exists`: the name is taken or the request ID was used for a different request. Reasons: `ALREADY_EXISTS`, `NAME_HELD_BY_DELETE`, `REQUEST_ID_REUSED`, `BUCKET_NAME_TAKEN`.\n" +
 	"\n" +
-	"Messages:\n" +
-	"\n" +
-	"- `internal error`\x1a6\n" +
+	"`aborted`: the request conflicts with another change. Retry once it has ended. Reasons: `OPERATION_IN_PROGRESS` (the open operation is in `metadata.operation_id`), `ETAG_MISMATCH`, `REQUEST_IN_PROGRESS`, `CHANGE_IN_PROGRESS`.\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\xb0\x02\n" +
+	"\vRateLimited\x12\xa0\x02\n" +
+	"\x9d\x02\n" +
+	"\xe2\x01`resource_exhausted`: a limit is reached. Reasons: `RATE_LIMITED` (retry after the time in `RetryInfo`), `QUOTA_EXCEEDED` (`metadata.quota`, `metadata.limit` and `metadata.usage`), `TOO_MANY_WAITS` (get the operation instead).\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\x85\x01\n" +
+	"\bInternal\x12y\n" +
+	"w\n" +
+	"=`internal`: something failed on our side. Reason: `INTERNAL`.\x1a6\n" +
+	"4\n" +
+	"\x10application/json\x12 \n" +
+	"\x1e\x12\x1c\n" +
+	"\x1a#/components/schemas/Error\n" +
+	"\xae\x01\n" +
+	"\vUnavailable\x12\x9e\x01\n" +
+	"\x9b\x01\n" +
+	"a`unavailable`: temporarily unavailable. Retry. Reasons: `UNAVAILABLE`, `PARENT_ZONE_UNREACHABLE`.\x1a6\n" +
 	"4\n" +
 	"\x10application/json\x12 \n" +
 	"\x1e\x12\x1c\n" +
@@ -319,19 +393,25 @@ func file_enum_api_v1_common_proto_rawDescGZIP() []byte {
 	return file_enum_api_v1_common_proto_rawDescData
 }
 
-var file_enum_api_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_enum_api_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_enum_api_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_enum_api_v1_common_proto_goTypes = []any{
-	(ResourceStatus)(0),  // 0: enum.api.v1.ResourceStatus
-	(*PageRequest)(nil),  // 1: enum.api.v1.PageRequest
-	(*PageResponse)(nil), // 2: enum.api.v1.PageResponse
+	(ResourceState)(0),            // 0: enum.api.v1.ResourceState
+	(ChangeAction)(0),             // 1: enum.api.v1.ChangeAction
+	(*ResourceError)(nil),         // 2: enum.api.v1.ResourceError
+	(*ResourceChange)(nil),        // 3: enum.api.v1.ResourceChange
+	(code.Code)(0),                // 4: google.rpc.Code
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_enum_api_v1_common_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	4, // 0: enum.api.v1.ResourceError.code:type_name -> google.rpc.Code
+	5, // 1: enum.api.v1.ResourceError.occurred_at:type_name -> google.protobuf.Timestamp
+	1, // 2: enum.api.v1.ResourceChange.action:type_name -> enum.api.v1.ChangeAction
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_enum_api_v1_common_proto_init() }
@@ -344,7 +424,7 @@ func file_enum_api_v1_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_enum_api_v1_common_proto_rawDesc), len(file_enum_api_v1_common_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,

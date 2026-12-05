@@ -41,14 +41,6 @@ var file_enum_api_v1_constraints_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80004,
-		Name:          "enum.api.v1.project_name",
-		Tag:           "varint,80004,opt,name=project_name",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
 		Field:         80003,
 		Name:          "enum.api.v1.user_name",
 		Tag:           "varint,80003,opt,name=user_name",
@@ -57,232 +49,253 @@ var file_enum_api_v1_constraints_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
+		Field:         80004,
+		Name:          "enum.api.v1.project_name",
+		Tag:           "varint,80004,opt,name=project_name",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80005,
+		Name:          "enum.api.v1.s3bucket_name",
+		Tag:           "varint,80005,opt,name=s3bucket_name",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80006,
+		Name:          "enum.api.v1.dns_zone_name",
+		Tag:           "varint,80006,opt,name=dns_zone_name",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80007,
+		Name:          "enum.api.v1.dns_record_name",
+		Tag:           "varint,80007,opt,name=dns_record_name",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80008,
+		Name:          "enum.api.v1.region_code",
+		Tag:           "varint,80008,opt,name=region_code",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80009,
+		Name:          "enum.api.v1.zone_code",
+		Tag:           "varint,80009,opt,name=zone_code",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
 		Field:         80010,
-		Name:          "enum.api.v1.org_id",
-		Tag:           "varint,80010,opt,name=org_id",
+		Name:          "enum.api.v1.request_id",
+		Tag:           "varint,80010,opt,name=request_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
 		Field:         80011,
-		Name:          "enum.api.v1.proj_id",
-		Tag:           "varint,80011,opt,name=proj_id",
+		Name:          "enum.api.v1.etag",
+		Tag:           "varint,80011,opt,name=etag",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
 		Field:         80012,
-		Name:          "enum.api.v1.user_id",
-		Tag:           "varint,80012,opt,name=user_id",
+		Name:          "enum.api.v1.iam_policy_name",
+		Tag:           "varint,80012,opt,name=iam_policy_name",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
 		Field:         80013,
-		Name:          "enum.api.v1.eke_id",
-		Tag:           "varint,80013,opt,name=eke_id",
+		Name:          "enum.api.v1.s3_user_name",
+		Tag:           "varint,80013,opt,name=s3_user_name",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
 		Field:         80014,
+		Name:          "enum.api.v1.description",
+		Tag:           "varint,80014,opt,name=description",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80100,
+		Name:          "enum.api.v1.org_id",
+		Tag:           "varint,80100,opt,name=org_id",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80101,
+		Name:          "enum.api.v1.proj_id",
+		Tag:           "varint,80101,opt,name=proj_id",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80102,
+		Name:          "enum.api.v1.user_id",
+		Tag:           "varint,80102,opt,name=user_id",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80103,
+		Name:          "enum.api.v1.eke_id",
+		Tag:           "varint,80103,opt,name=eke_id",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80104,
 		Name:          "enum.api.v1.s3user_id",
-		Tag:           "varint,80014,opt,name=s3user_id",
+		Tag:           "varint,80104,opt,name=s3user_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80015,
+		Field:         80105,
 		Name:          "enum.api.v1.s3key_id",
-		Tag:           "varint,80015,opt,name=s3key_id",
+		Tag:           "varint,80105,opt,name=s3key_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80016,
+		Field:         80106,
 		Name:          "enum.api.v1.s3bucket_id",
-		Tag:           "varint,80016,opt,name=s3bucket_id",
+		Tag:           "varint,80106,opt,name=s3bucket_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80017,
-		Name:          "enum.api.v1.s3bucket_name",
-		Tag:           "varint,80017,opt,name=s3bucket_name",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80024,
+		Field:         80107,
 		Name:          "enum.api.v1.s3policy_id",
-		Tag:           "varint,80024,opt,name=s3policy_id",
+		Tag:           "varint,80107,opt,name=s3policy_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80018,
+		Field:         80108,
 		Name:          "enum.api.v1.dnszone_id",
-		Tag:           "varint,80018,opt,name=dnszone_id",
+		Tag:           "varint,80108,opt,name=dnszone_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80019,
-		Name:          "enum.api.v1.dnsrecord_id",
-		Tag:           "varint,80019,opt,name=dnsrecord_id",
+		Field:         80109,
+		Name:          "enum.api.v1.dnsrrset_id",
+		Tag:           "varint,80109,opt,name=dnsrrset_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80020,
-		Name:          "enum.api.v1.dns_zone_name",
-		Tag:           "varint,80020,opt,name=dns_zone_name",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80021,
-		Name:          "enum.api.v1.dns_record_name",
-		Tag:           "varint,80021,opt,name=dns_record_name",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80022,
-		Name:          "enum.api.v1.region_code",
-		Tag:           "varint,80022,opt,name=region_code",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80023,
-		Name:          "enum.api.v1.zone_code",
-		Tag:           "varint,80023,opt,name=zone_code",
-		Filename:      "enum/api/v1/constraints.proto",
-	},
-	{
-		ExtendedType:  (*validate.StringRules)(nil),
-		ExtensionType: (*bool)(nil),
-		Field:         80025,
+		Field:         80110,
 		Name:          "enum.api.v1.iamsa_id",
-		Tag:           "varint,80025,opt,name=iamsa_id",
+		Tag:           "varint,80110,opt,name=iamsa_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 	{
 		ExtendedType:  (*validate.StringRules)(nil),
 		ExtensionType: (*bool)(nil),
-		Field:         80026,
+		Field:         80111,
 		Name:          "enum.api.v1.iamkey_id",
-		Tag:           "varint,80026,opt,name=iamkey_id",
+		Tag:           "varint,80111,opt,name=iamkey_id",
+		Filename:      "enum/api/v1/constraints.proto",
+	},
+	{
+		ExtendedType:  (*validate.StringRules)(nil),
+		ExtensionType: (*bool)(nil),
+		Field:         80112,
+		Name:          "enum.api.v1.op_id",
+		Tag:           "varint,80112,opt,name=op_id",
 		Filename:      "enum/api/v1/constraints.proto",
 	},
 }
 
 // Extension fields to validate.StringRules.
 var (
-	// DNS-1123 label: 1-63 lowercase alphanumeric characters or hyphens,
-	// starting with a letter, ending with an alphanumeric character.
-	//
 	// optional bool resource_name = 80001;
 	E_ResourceName = &file_enum_api_v1_constraints_proto_extTypes[0]
-	// Human-readable display name, 1-255 characters.
-	//
 	// optional bool display_name = 80002;
 	E_DisplayName = &file_enum_api_v1_constraints_proto_extTypes[1]
-	// Project display name: 4-30 characters, letters/digits/single
-	// quotes/hyphens/spaces/exclamation points, must start with a letter or digit.
-	//
-	// optional bool project_name = 80004;
-	E_ProjectName = &file_enum_api_v1_constraints_proto_extTypes[2]
-	// User display name, 1-64 characters.
-	//
 	// optional bool user_name = 80003;
-	E_UserName = &file_enum_api_v1_constraints_proto_extTypes[3]
-	// Organization ID (TypeID: org-{base32_ulid}).
-	//
-	// optional bool org_id = 80010;
-	E_OrgId = &file_enum_api_v1_constraints_proto_extTypes[4]
-	// Project ID (TypeID: proj-{base32_ulid}).
-	//
-	// optional bool proj_id = 80011;
-	E_ProjId = &file_enum_api_v1_constraints_proto_extTypes[5]
-	// User ID (TypeID: user-{base32_ulid}).
-	//
-	// optional bool user_id = 80012;
-	E_UserId = &file_enum_api_v1_constraints_proto_extTypes[6]
-	// Kubernetes cluster ID (TypeID: eke-{base32_ulid}).
-	//
-	// optional bool eke_id = 80013;
-	E_EkeId = &file_enum_api_v1_constraints_proto_extTypes[7]
-	// Object storage user ID (TypeID: s3user-{base32_ulid}).
-	//
-	// optional bool s3user_id = 80014;
-	E_S3UserId = &file_enum_api_v1_constraints_proto_extTypes[8]
-	// Object storage access key ID (TypeID: s3key-{base32_ulid}).
-	//
-	// optional bool s3key_id = 80015;
-	E_S3KeyId = &file_enum_api_v1_constraints_proto_extTypes[9]
-	// Object storage bucket ID (TypeID: s3bucket-{base32_ulid}).
-	//
-	// optional bool s3bucket_id = 80016;
-	E_S3BucketId = &file_enum_api_v1_constraints_proto_extTypes[10]
-	// S3 bucket name: 3-63 chars, lowercase alphanumeric and hyphens, no dots.
-	//
-	// optional bool s3bucket_name = 80017;
-	E_S3BucketName = &file_enum_api_v1_constraints_proto_extTypes[11]
-	// Object storage policy ID (TypeID: s3policy-{base32_ulid}).
-	//
-	// optional bool s3policy_id = 80024;
-	E_S3PolicyId = &file_enum_api_v1_constraints_proto_extTypes[12]
-	// DNS zone ID (TypeID: dnszone-{base32_ulid}).
-	//
-	// optional bool dnszone_id = 80018;
-	E_DnszoneId = &file_enum_api_v1_constraints_proto_extTypes[13]
-	// DNS record ID (TypeID: dnsrecord-{base32_ulid}).
-	//
-	// optional bool dnsrecord_id = 80019;
-	E_DnsrecordId = &file_enum_api_v1_constraints_proto_extTypes[14]
-	// DNS zone apex name: fully qualified domain, 1-253 chars, lowercase.
-	//
-	// optional bool dns_zone_name = 80020;
-	E_DnsZoneName = &file_enum_api_v1_constraints_proto_extTypes[15]
-	// DNS record owner name: an FQDN, 1-253 chars. Allows wildcards and
-	// underscore labels (e.g. *.example.com, _acme-challenge.example.com). The
-	// apex is addressed by the zone name itself. Rigorous per-type validation
-	// happens server-side.
-	//
-	// optional bool dns_record_name = 80021;
-	E_DnsRecordName = &file_enum_api_v1_constraints_proto_extTypes[16]
-	// Region code (e.g. fra)
-	//
-	// optional bool region_code = 80022;
-	E_RegionCode = &file_enum_api_v1_constraints_proto_extTypes[17]
-	// Availability zone code (e.g. fra-a)
-	//
-	// optional bool zone_code = 80023;
-	E_ZoneCode = &file_enum_api_v1_constraints_proto_extTypes[18]
-	// Service account ID (TypeID: iamsa-{base32_ulid}).
-	//
-	// optional bool iamsa_id = 80025;
-	E_IamsaId = &file_enum_api_v1_constraints_proto_extTypes[19]
-	// API key ID (TypeID: iamkey-{base32_ulid}).
-	//
-	// optional bool iamkey_id = 80026;
-	E_IamkeyId = &file_enum_api_v1_constraints_proto_extTypes[20]
+	E_UserName = &file_enum_api_v1_constraints_proto_extTypes[2]
+	// optional bool project_name = 80004;
+	E_ProjectName = &file_enum_api_v1_constraints_proto_extTypes[3]
+	// optional bool s3bucket_name = 80005;
+	E_S3BucketName = &file_enum_api_v1_constraints_proto_extTypes[4]
+	// optional bool dns_zone_name = 80006;
+	E_DnsZoneName = &file_enum_api_v1_constraints_proto_extTypes[5]
+	// optional bool dns_record_name = 80007;
+	E_DnsRecordName = &file_enum_api_v1_constraints_proto_extTypes[6]
+	// optional bool region_code = 80008;
+	E_RegionCode = &file_enum_api_v1_constraints_proto_extTypes[7]
+	// optional bool zone_code = 80009;
+	E_ZoneCode = &file_enum_api_v1_constraints_proto_extTypes[8]
+	// optional bool request_id = 80010;
+	E_RequestId = &file_enum_api_v1_constraints_proto_extTypes[9]
+	// optional bool etag = 80011;
+	E_Etag = &file_enum_api_v1_constraints_proto_extTypes[10]
+	// optional bool iam_policy_name = 80012;
+	E_IamPolicyName = &file_enum_api_v1_constraints_proto_extTypes[11]
+	// optional bool s3_user_name = 80013;
+	E_S3UserName = &file_enum_api_v1_constraints_proto_extTypes[12]
+	// optional bool description = 80014;
+	E_Description = &file_enum_api_v1_constraints_proto_extTypes[13]
+	// optional bool org_id = 80100;
+	E_OrgId = &file_enum_api_v1_constraints_proto_extTypes[14]
+	// optional bool proj_id = 80101;
+	E_ProjId = &file_enum_api_v1_constraints_proto_extTypes[15]
+	// optional bool user_id = 80102;
+	E_UserId = &file_enum_api_v1_constraints_proto_extTypes[16]
+	// optional bool eke_id = 80103;
+	E_EkeId = &file_enum_api_v1_constraints_proto_extTypes[17]
+	// optional bool s3user_id = 80104;
+	E_S3UserId = &file_enum_api_v1_constraints_proto_extTypes[18]
+	// optional bool s3key_id = 80105;
+	E_S3KeyId = &file_enum_api_v1_constraints_proto_extTypes[19]
+	// optional bool s3bucket_id = 80106;
+	E_S3BucketId = &file_enum_api_v1_constraints_proto_extTypes[20]
+	// optional bool s3policy_id = 80107;
+	E_S3PolicyId = &file_enum_api_v1_constraints_proto_extTypes[21]
+	// optional bool dnszone_id = 80108;
+	E_DnszoneId = &file_enum_api_v1_constraints_proto_extTypes[22]
+	// optional bool dnsrrset_id = 80109;
+	E_DnsrrsetId = &file_enum_api_v1_constraints_proto_extTypes[23]
+	// optional bool iamsa_id = 80110;
+	E_IamsaId = &file_enum_api_v1_constraints_proto_extTypes[24]
+	// optional bool iamkey_id = 80111;
+	E_IamkeyId = &file_enum_api_v1_constraints_proto_extTypes[25]
+	// optional bool op_id = 80112;
+	E_OpId = &file_enum_api_v1_constraints_proto_extTypes[26]
 )
 
 var File_enum_api_v1_constraints_proto protoreflect.FileDescriptor
@@ -295,68 +308,89 @@ const file_enum_api_v1_constraints_proto_rawDesc = "" +
 	"\x14string.resource_name\x12Qmust be 1-63 lowercase alphanumeric characters or hyphens, starting with a letter\x1a1this.matches('^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$')R\fresourceName:\xa6\x01\n" +
 	"\fdisplay_name\x12\x19.buf.validate.StringRules\x18\x82\xf1\x04 \x01(\bBf\xc2Hc\n" +
 	"a\n" +
-	"\x13string.display_name\x12$must be between 1 and 255 characters\x1a$size(this) >= 1 && size(this) <= 255R\vdisplayName:\xa2\x02\n" +
-	"\fproject_name\x12\x19.buf.validate.StringRules\x18\x84\xf1\x04 \x01(\bB\xe1\x01\xc2H\xdd\x01\n" +
-	"\xda\x01\n" +
-	"\x13string.project_name\x12\x8e\x01must be 4-30 characters, start with a letter or digit, and contain only letters, digits, single quotes, hyphens, spaces, or exclamation points\x1a2this.matches(\"^[a-zA-Z0-9][a-zA-Z0-9 !'-]{3,29}$\")R\vprojectName:\x9b\x01\n" +
+	"\x13string.display_name\x12$must be between 1 and 255 characters\x1a$size(this) >= 1 && size(this) <= 255R\vdisplayName:\x9b\x01\n" +
 	"\tuser_name\x12\x19.buf.validate.StringRules\x18\x83\xf1\x04 \x01(\bBa\xc2H^\n" +
 	"\\\n" +
-	"\x10string.user_name\x12#must be between 1 and 64 characters\x1a#size(this) >= 1 && size(this) <= 64R\buserName:\xb3\x01\n" +
-	"\x06org_id\x12\x19.buf.validate.StringRules\x18\x8a\xf1\x04 \x01(\bB\x7f\xc2H|\n" +
-	"z\n" +
-	"\rstring.org_id\x12Emust be a valid organization ID (e.g. org-01kmyy47ynabkw0vq7bekg4e27)\x1a\"this.matches('^org-[0-9a-z]{26}$')R\x05orgId:\xb3\x01\n" +
-	"\aproj_id\x12\x19.buf.validate.StringRules\x18\x8b\xf1\x04 \x01(\bB}\xc2Hz\n" +
-	"x\n" +
-	"\x0estring.proj_id\x12Amust be a valid project ID (e.g. proj-01kmyy3t719crcnrrvk1mgyjd0)\x1a#this.matches('^proj-[0-9a-z]{26}$')R\x06projId:\xb0\x01\n" +
-	"\auser_id\x12\x19.buf.validate.StringRules\x18\x8c\xf1\x04 \x01(\bBz\xc2Hw\n" +
-	"u\n" +
-	"\x0estring.user_id\x12>must be a valid user ID (e.g. user-01kmyy47ynabkw0vq7bekg4e27)\x1a#this.matches('^user-[0-9a-z]{26}$')R\x06userId:\xbc\x01\n" +
-	"\x06eke_id\x12\x19.buf.validate.StringRules\x18\x8d\xf1\x04 \x01(\bB\x87\x01\xc2H\x83\x01\n" +
-	"\x80\x01\n" +
-	"\rstring.eke_id\x12Kmust be a valid kubernetes cluster ID (e.g. eke-01kmyy6sa907hea39v890xc7yd)\x1a\"this.matches('^eke-[0-9a-z]{26}$')R\x05ekeId:\xcc\x01\n" +
-	"\ts3user_id\x12\x19.buf.validate.StringRules\x18\x8e\xf1\x04 \x01(\bB\x91\x01\xc2H\x8d\x01\n" +
-	"\x8a\x01\n" +
-	"\x10string.s3user_id\x12Omust be a valid object storage user ID (e.g. s3user-01kmyy4apq8h8ysq42b1sqnrkc)\x1a%this.matches('^s3user-[0-9a-z]{26}$')R\bs3userId:\xcd\x01\n" +
-	"\bs3key_id\x12\x19.buf.validate.StringRules\x18\x8f\xf1\x04 \x01(\bB\x94\x01\xc2H\x90\x01\n" +
-	"\x8d\x01\n" +
-	"\x0fstring.s3key_id\x12Tmust be a valid object storage access key ID (e.g. s3key-01kmyy4apq8h8ysq42b1sqnrkc)\x1a$this.matches('^s3key-[0-9a-z]{26}$')R\as3keyId:\xd8\x01\n" +
-	"\vs3bucket_id\x12\x19.buf.validate.StringRules\x18\x90\xf1\x04 \x01(\bB\x99\x01\xc2H\x95\x01\n" +
-	"\x92\x01\n" +
-	"\x12string.s3bucket_id\x12Smust be a valid object storage bucket ID (e.g. s3bucket-01kmyy4apq8h8ysq42b1sqnrkc)\x1a'this.matches('^s3bucket-[0-9a-z]{26}$')R\n" +
-	"s3bucketId:\x9a\x02\n" +
-	"\rs3bucket_name\x12\x19.buf.validate.StringRules\x18\x91\xf1\x04 \x01(\bB\xd7\x01\xc2H\xd3\x01\n" +
+	"\x10string.user_name\x12#must be between 1 and 64 characters\x1a#size(this) >= 1 && size(this) <= 64R\buserName:\xa2\x02\n" +
+	"\fproject_name\x12\x19.buf.validate.StringRules\x18\x84\xf1\x04 \x01(\bB\xe1\x01\xc2H\xdd\x01\n" +
+	"\xda\x01\n" +
+	"\x13string.project_name\x12\x8e\x01must be 4-30 characters, start with a letter or digit, and contain only letters, digits, single quotes, hyphens, spaces, or exclamation points\x1a2this.matches(\"^[a-zA-Z0-9][a-zA-Z0-9 !'-]{3,29}$\")R\vprojectName:\x9a\x02\n" +
+	"\rs3bucket_name\x12\x19.buf.validate.StringRules\x18\x85\xf1\x04 \x01(\bB\xd7\x01\xc2H\xd3\x01\n" +
 	"\xd0\x01\n" +
-	"\x14string.s3bucket_name\x12`must be 3-63 lowercase alphanumeric characters or hyphens, starting and ending with alphanumeric\x1aVsize(this) >= 3 && size(this) <= 63 && this.matches('^[a-z0-9]([a-z0-9-]*[a-z0-9])?$')R\fs3bucketName:\xd8\x01\n" +
-	"\vs3policy_id\x12\x19.buf.validate.StringRules\x18\x98\xf1\x04 \x01(\bB\x99\x01\xc2H\x95\x01\n" +
-	"\x92\x01\n" +
-	"\x12string.s3policy_id\x12Smust be a valid object storage policy ID (e.g. s3policy-01kmyy4apq8h8ysq42b1sqnrkc)\x1a'this.matches('^s3policy-[0-9a-z]{26}$')R\n" +
-	"s3policyId:\xc6\x01\n" +
-	"\n" +
-	"dnszone_id\x12\x19.buf.validate.StringRules\x18\x92\xf1\x04 \x01(\bB\x89\x01\xc2H\x85\x01\n" +
-	"\x82\x01\n" +
-	"\x11string.dnszone_id\x12Emust be a valid DNS zone ID (e.g. dnszone-01kmyy4apq8h8ysq42b1sqnrkc)\x1a&this.matches('^dnszone-[0-9a-z]{26}$')R\tdnszoneId:\xd2\x01\n" +
-	"\fdnsrecord_id\x12\x19.buf.validate.StringRules\x18\x93\xf1\x04 \x01(\bB\x91\x01\xc2H\x8d\x01\n" +
-	"\x8a\x01\n" +
-	"\x13string.dnsrecord_id\x12Imust be a valid DNS record ID (e.g. dnsrecord-01kmyy4apq8h8ysq42b1sqnrkc)\x1a(this.matches('^dnsrecord-[0-9a-z]{26}$')R\vdnsrecordId:\x86\x02\n" +
-	"\rdns_zone_name\x12\x19.buf.validate.StringRules\x18\x94\xf1\x04 \x01(\bB\xc4\x01\xc2H\xc0\x01\n" +
+	"\x14string.s3bucket_name\x12`must be 3-63 lowercase alphanumeric characters or hyphens, starting and ending with alphanumeric\x1aVsize(this) >= 3 && size(this) <= 63 && this.matches('^[a-z0-9]([a-z0-9-]*[a-z0-9])?$')R\fs3bucketName:\x86\x02\n" +
+	"\rdns_zone_name\x12\x19.buf.validate.StringRules\x18\x86\xf1\x04 \x01(\bB\xc4\x01\xc2H\xc0\x01\n" +
 	"\xbd\x01\n" +
 	"\x14string.dns_zone_name\x128must be a valid lowercase domain name (e.g. example.com)\x1aksize(this) >= 1 && size(this) <= 253 && this.matches('^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\\\.)+[a-z]{2,}$')R\vdnsZoneName:\xf9\x01\n" +
-	"\x0fdns_record_name\x12\x19.buf.validate.StringRules\x18\x95\xf1\x04 \x01(\bB\xb3\x01\xc2H\xaf\x01\n" +
+	"\x0fdns_record_name\x12\x19.buf.validate.StringRules\x18\x87\xf1\x04 \x01(\bB\xb3\x01\xc2H\xaf\x01\n" +
 	"\xac\x01\n" +
 	"\x16string.dns_record_name\x12-must be a valid record name, 1-253 characters\x1acsize(this) >= 1 && size(this) <= 253 && this.matches('^[a-z0-9_*]([a-z0-9-_.]{0,251}[a-z0-9_.])?$')R\rdnsRecordName:\xa7\x01\n" +
-	"\vregion_code\x12\x19.buf.validate.StringRules\x18\x96\xf1\x04 \x01(\bBi\xc2Hf\n" +
+	"\vregion_code\x12\x19.buf.validate.StringRules\x18\x88\xf1\x04 \x01(\bBi\xc2Hf\n" +
 	"d\n" +
 	"\x12string.region_code\x12&must be a valid region code (e.g. fra)\x1a&this.matches('^[a-z][a-z0-9-]{1,15}$')R\n" +
 	"regionCode:\xae\x01\n" +
-	"\tzone_code\x12\x19.buf.validate.StringRules\x18\x97\xf1\x04 \x01(\bBt\xc2Hq\n" +
+	"\tzone_code\x12\x19.buf.validate.StringRules\x18\x89\xf1\x04 \x01(\bBt\xc2Hq\n" +
 	"o\n" +
-	"\x10string.zone_code\x123must be a valid availability zone code (e.g. fra-a)\x1a&this.matches('^[a-z][a-z0-9-]{1,15}$')R\bzoneCode:\xc3\x01\n" +
-	"\biamsa_id\x12\x19.buf.validate.StringRules\x18\x99\xf1\x04 \x01(\bB\x8a\x01\xc2H\x86\x01\n" +
+	"\x10string.zone_code\x123must be a valid availability zone code (e.g. fra-a)\x1a&this.matches('^[a-z][a-z0-9-]{1,15}$')R\bzoneCode:\x85\x01\n" +
+	"\n" +
+	"request_id\x12\x19.buf.validate.StringRules\x18\x8a\xf1\x04 \x01(\bBI\xc2HF\n" +
+	"D\n" +
+	"\x11string.request_id\x12\x1dmust be at most 64 characters\x1a\x10size(this) <= 64R\trequestId:t\n" +
+	"\x04etag\x12\x19.buf.validate.StringRules\x18\x8b\xf1\x04 \x01(\bBC\xc2H@\n" +
+	">\n" +
+	"\vstring.etag\x12\x1dmust be at most 64 characters\x1a\x10size(this) <= 64R\x04etag:\xc7\x01\n" +
+	"\x0fiam_policy_name\x12\x19.buf.validate.StringRules\x18\x8c\xf1\x04 \x01(\bB\x81\x01\xc2H~\n" +
+	"|\n" +
+	"\x16string.iam_policy_name\x126must be 1-128 characters of letters, digits and :=,.@-\x1a*this.matches('^[A-Za-z0-9:=,.@-]{1,128}$')R\riamPolicyName:\xbb\x01\n" +
+	"\fs3_user_name\x12\x19.buf.validate.StringRules\x18\x8d\xf1\x04 \x01(\bB|\xc2Hy\n" +
+	"w\n" +
+	"\x13string.s3_user_name\x125must be 1-64 characters of letters, digits and _=,.@-\x1a)this.matches('^[A-Za-z0-9_=,.@-]{1,64}$')R\n" +
+	"s3UserName:\x8d\x01\n" +
+	"\vdescription\x12\x19.buf.validate.StringRules\x18\x8e\xf1\x04 \x01(\bBN\xc2HK\n" +
+	"I\n" +
+	"\x12string.description\x12\x1fmust be at most 1024 characters\x1a\x12size(this) <= 1024R\vdescription:\xb3\x01\n" +
+	"\x06org_id\x12\x19.buf.validate.StringRules\x18\xe4\xf1\x04 \x01(\bB\x7f\xc2H|\n" +
+	"z\n" +
+	"\rstring.org_id\x12Emust be a valid organization ID (e.g. org-01kmyy4apq8h8ysq42b1sqnrkc)\x1a\"this.matches('^org-[0-9a-z]{26}$')R\x05orgId:\xb3\x01\n" +
+	"\aproj_id\x12\x19.buf.validate.StringRules\x18\xe5\xf1\x04 \x01(\bB}\xc2Hz\n" +
+	"x\n" +
+	"\x0estring.proj_id\x12Amust be a valid project ID (e.g. proj-01kmyy4apq8h8ysq42b1sqnrkc)\x1a#this.matches('^proj-[0-9a-z]{26}$')R\x06projId:\xb0\x01\n" +
+	"\auser_id\x12\x19.buf.validate.StringRules\x18\xe6\xf1\x04 \x01(\bBz\xc2Hw\n" +
+	"u\n" +
+	"\x0estring.user_id\x12>must be a valid user ID (e.g. user-01kmyy4apq8h8ysq42b1sqnrkc)\x1a#this.matches('^user-[0-9a-z]{26}$')R\x06userId:\xbc\x01\n" +
+	"\x06eke_id\x12\x19.buf.validate.StringRules\x18\xe7\xf1\x04 \x01(\bB\x87\x01\xc2H\x83\x01\n" +
+	"\x80\x01\n" +
+	"\rstring.eke_id\x12Kmust be a valid kubernetes cluster ID (e.g. eke-01kmyy4apq8h8ysq42b1sqnrkc)\x1a\"this.matches('^eke-[0-9a-z]{26}$')R\x05ekeId:\xcc\x01\n" +
+	"\ts3user_id\x12\x19.buf.validate.StringRules\x18\xe8\xf1\x04 \x01(\bB\x91\x01\xc2H\x8d\x01\n" +
+	"\x8a\x01\n" +
+	"\x10string.s3user_id\x12Omust be a valid object storage user ID (e.g. s3user-01kmyy4apq8h8ysq42b1sqnrkc)\x1a%this.matches('^s3user-[0-9a-z]{26}$')R\bs3userId:\xcd\x01\n" +
+	"\bs3key_id\x12\x19.buf.validate.StringRules\x18\xe9\xf1\x04 \x01(\bB\x94\x01\xc2H\x90\x01\n" +
+	"\x8d\x01\n" +
+	"\x0fstring.s3key_id\x12Tmust be a valid object storage access key ID (e.g. s3key-01kmyy4apq8h8ysq42b1sqnrkc)\x1a$this.matches('^s3key-[0-9a-z]{26}$')R\as3keyId:\xd8\x01\n" +
+	"\vs3bucket_id\x12\x19.buf.validate.StringRules\x18\xea\xf1\x04 \x01(\bB\x99\x01\xc2H\x95\x01\n" +
+	"\x92\x01\n" +
+	"\x12string.s3bucket_id\x12Smust be a valid object storage bucket ID (e.g. s3bucket-01kmyy4apq8h8ysq42b1sqnrkc)\x1a'this.matches('^s3bucket-[0-9a-z]{26}$')R\n" +
+	"s3bucketId:\xdd\x01\n" +
+	"\vs3policy_id\x12\x19.buf.validate.StringRules\x18\xeb\xf1\x04 \x01(\bB\x9e\x01\xc2H\x9a\x01\n" +
+	"\x97\x01\n" +
+	"\x12string.s3policy_id\x12Xmust be a valid object storage user policy ID (e.g. s3policy-01kmyy4apq8h8ysq42b1sqnrkc)\x1a'this.matches('^s3policy-[0-9a-z]{26}$')R\n" +
+	"s3policyId:\xc6\x01\n" +
+	"\n" +
+	"dnszone_id\x12\x19.buf.validate.StringRules\x18\xec\xf1\x04 \x01(\bB\x89\x01\xc2H\x85\x01\n" +
+	"\x82\x01\n" +
+	"\x11string.dnszone_id\x12Emust be a valid DNS zone ID (e.g. dnszone-01kmyy4apq8h8ysq42b1sqnrkc)\x1a&this.matches('^dnszone-[0-9a-z]{26}$')R\tdnszoneId:\xd1\x01\n" +
+	"\vdnsrrset_id\x12\x19.buf.validate.StringRules\x18\xed\xf1\x04 \x01(\bB\x92\x01\xc2H\x8e\x01\n" +
+	"\x8b\x01\n" +
+	"\x12string.dnsrrset_id\x12Lmust be a valid DNS record set ID (e.g. dnsrrset-01kmyy4apq8h8ysq42b1sqnrkc)\x1a'this.matches('^dnsrrset-[0-9a-z]{26}$')R\n" +
+	"dnsrrsetId:\xc3\x01\n" +
+	"\biamsa_id\x12\x19.buf.validate.StringRules\x18\xee\xf1\x04 \x01(\bB\x8a\x01\xc2H\x86\x01\n" +
 	"\x83\x01\n" +
 	"\x0fstring.iamsa_id\x12Jmust be a valid service account ID (e.g. iamsa-01kmyy4apq8h8ysq42b1sqnrkc)\x1a$this.matches('^iamsa-[0-9a-z]{26}$')R\aiamsaId:\xbf\x01\n" +
-	"\tiamkey_id\x12\x19.buf.validate.StringRules\x18\x9a\xf1\x04 \x01(\bB\x84\x01\xc2H\x80\x01\n" +
+	"\tiamkey_id\x12\x19.buf.validate.StringRules\x18\xef\xf1\x04 \x01(\bB\x84\x01\xc2H\x80\x01\n" +
 	"~\n" +
-	"\x10string.iamkey_id\x12Cmust be a valid API key ID (e.g. iamkey-01kmyy4apq8h8ysq42b1sqnrkc)\x1a%this.matches('^iamkey-[0-9a-z]{26}$')R\biamkeyIdB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1"
+	"\x10string.iamkey_id\x12Cmust be a valid API key ID (e.g. iamkey-01kmyy4apq8h8ysq42b1sqnrkc)\x1a%this.matches('^iamkey-[0-9a-z]{26}$')R\biamkeyId:\xab\x01\n" +
+	"\x05op_id\x12\x19.buf.validate.StringRules\x18\xf0\xf1\x04 \x01(\bBy\xc2Hv\n" +
+	"t\n" +
+	"\fstring.op_id\x12Amust be a valid operation ID (e.g. op-01kmyy4apq8h8ysq42b1sqnrkc)\x1a!this.matches('^op-[0-9a-z]{26}$')R\x04opIdB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1"
 
 var file_enum_api_v1_constraints_proto_goTypes = []any{
 	(*validate.StringRules)(nil), // 0: buf.validate.StringRules
@@ -364,29 +398,35 @@ var file_enum_api_v1_constraints_proto_goTypes = []any{
 var file_enum_api_v1_constraints_proto_depIdxs = []int32{
 	0,  // 0: enum.api.v1.resource_name:extendee -> buf.validate.StringRules
 	0,  // 1: enum.api.v1.display_name:extendee -> buf.validate.StringRules
-	0,  // 2: enum.api.v1.project_name:extendee -> buf.validate.StringRules
-	0,  // 3: enum.api.v1.user_name:extendee -> buf.validate.StringRules
-	0,  // 4: enum.api.v1.org_id:extendee -> buf.validate.StringRules
-	0,  // 5: enum.api.v1.proj_id:extendee -> buf.validate.StringRules
-	0,  // 6: enum.api.v1.user_id:extendee -> buf.validate.StringRules
-	0,  // 7: enum.api.v1.eke_id:extendee -> buf.validate.StringRules
-	0,  // 8: enum.api.v1.s3user_id:extendee -> buf.validate.StringRules
-	0,  // 9: enum.api.v1.s3key_id:extendee -> buf.validate.StringRules
-	0,  // 10: enum.api.v1.s3bucket_id:extendee -> buf.validate.StringRules
-	0,  // 11: enum.api.v1.s3bucket_name:extendee -> buf.validate.StringRules
-	0,  // 12: enum.api.v1.s3policy_id:extendee -> buf.validate.StringRules
-	0,  // 13: enum.api.v1.dnszone_id:extendee -> buf.validate.StringRules
-	0,  // 14: enum.api.v1.dnsrecord_id:extendee -> buf.validate.StringRules
-	0,  // 15: enum.api.v1.dns_zone_name:extendee -> buf.validate.StringRules
-	0,  // 16: enum.api.v1.dns_record_name:extendee -> buf.validate.StringRules
-	0,  // 17: enum.api.v1.region_code:extendee -> buf.validate.StringRules
-	0,  // 18: enum.api.v1.zone_code:extendee -> buf.validate.StringRules
-	0,  // 19: enum.api.v1.iamsa_id:extendee -> buf.validate.StringRules
-	0,  // 20: enum.api.v1.iamkey_id:extendee -> buf.validate.StringRules
-	21, // [21:21] is the sub-list for method output_type
-	21, // [21:21] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	0,  // [0:21] is the sub-list for extension extendee
+	0,  // 2: enum.api.v1.user_name:extendee -> buf.validate.StringRules
+	0,  // 3: enum.api.v1.project_name:extendee -> buf.validate.StringRules
+	0,  // 4: enum.api.v1.s3bucket_name:extendee -> buf.validate.StringRules
+	0,  // 5: enum.api.v1.dns_zone_name:extendee -> buf.validate.StringRules
+	0,  // 6: enum.api.v1.dns_record_name:extendee -> buf.validate.StringRules
+	0,  // 7: enum.api.v1.region_code:extendee -> buf.validate.StringRules
+	0,  // 8: enum.api.v1.zone_code:extendee -> buf.validate.StringRules
+	0,  // 9: enum.api.v1.request_id:extendee -> buf.validate.StringRules
+	0,  // 10: enum.api.v1.etag:extendee -> buf.validate.StringRules
+	0,  // 11: enum.api.v1.iam_policy_name:extendee -> buf.validate.StringRules
+	0,  // 12: enum.api.v1.s3_user_name:extendee -> buf.validate.StringRules
+	0,  // 13: enum.api.v1.description:extendee -> buf.validate.StringRules
+	0,  // 14: enum.api.v1.org_id:extendee -> buf.validate.StringRules
+	0,  // 15: enum.api.v1.proj_id:extendee -> buf.validate.StringRules
+	0,  // 16: enum.api.v1.user_id:extendee -> buf.validate.StringRules
+	0,  // 17: enum.api.v1.eke_id:extendee -> buf.validate.StringRules
+	0,  // 18: enum.api.v1.s3user_id:extendee -> buf.validate.StringRules
+	0,  // 19: enum.api.v1.s3key_id:extendee -> buf.validate.StringRules
+	0,  // 20: enum.api.v1.s3bucket_id:extendee -> buf.validate.StringRules
+	0,  // 21: enum.api.v1.s3policy_id:extendee -> buf.validate.StringRules
+	0,  // 22: enum.api.v1.dnszone_id:extendee -> buf.validate.StringRules
+	0,  // 23: enum.api.v1.dnsrrset_id:extendee -> buf.validate.StringRules
+	0,  // 24: enum.api.v1.iamsa_id:extendee -> buf.validate.StringRules
+	0,  // 25: enum.api.v1.iamkey_id:extendee -> buf.validate.StringRules
+	0,  // 26: enum.api.v1.op_id:extendee -> buf.validate.StringRules
+	27, // [27:27] is the sub-list for method output_type
+	27, // [27:27] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	0,  // [0:27] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
 }
 
@@ -402,7 +442,7 @@ func file_enum_api_v1_constraints_proto_init() {
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_enum_api_v1_constraints_proto_rawDesc), len(file_enum_api_v1_constraints_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   0,
-			NumExtensions: 21,
+			NumExtensions: 27,
 			NumServices:   0,
 		},
 		GoTypes:           file_enum_api_v1_constraints_proto_goTypes,

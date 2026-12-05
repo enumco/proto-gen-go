@@ -38,21 +38,12 @@ const (
 	RegionServiceListRegionsProcedure = "/enum.api.v1.RegionService/ListRegions"
 	// RegionServiceGetRegionProcedure is the fully-qualified name of the RegionService's GetRegion RPC.
 	RegionServiceGetRegionProcedure = "/enum.api.v1.RegionService/GetRegion"
-	// RegionServiceListAvailabilityZonesProcedure is the fully-qualified name of the RegionService's
-	// ListAvailabilityZones RPC.
-	RegionServiceListAvailabilityZonesProcedure = "/enum.api.v1.RegionService/ListAvailabilityZones"
-	// RegionServiceGetAvailabilityZoneProcedure is the fully-qualified name of the RegionService's
-	// GetAvailabilityZone RPC.
-	RegionServiceGetAvailabilityZoneProcedure = "/enum.api.v1.RegionService/GetAvailabilityZone"
 )
 
 // RegionServiceClient is a client for the enum.api.v1.RegionService service.
 type RegionServiceClient interface {
 	ListRegions(context.Context, *connect.Request[v1.ListRegionsRequest]) (*connect.Response[v1.ListRegionsResponse], error)
 	GetRegion(context.Context, *connect.Request[v1.GetRegionRequest]) (*connect.Response[v1.GetRegionResponse], error)
-	// ListAvailabilityZones lists compute availability zones.
-	ListAvailabilityZones(context.Context, *connect.Request[v1.ListAvailabilityZonesRequest]) (*connect.Response[v1.ListAvailabilityZonesResponse], error)
-	GetAvailabilityZone(context.Context, *connect.Request[v1.GetAvailabilityZoneRequest]) (*connect.Response[v1.GetAvailabilityZoneResponse], error)
 }
 
 // NewRegionServiceClient constructs a client for the enum.api.v1.RegionService service. By default,
@@ -78,27 +69,13 @@ func NewRegionServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(regionServiceMethods.ByName("GetRegion")),
 			connect.WithClientOptions(opts...),
 		),
-		listAvailabilityZones: connect.NewClient[v1.ListAvailabilityZonesRequest, v1.ListAvailabilityZonesResponse](
-			httpClient,
-			baseURL+RegionServiceListAvailabilityZonesProcedure,
-			connect.WithSchema(regionServiceMethods.ByName("ListAvailabilityZones")),
-			connect.WithClientOptions(opts...),
-		),
-		getAvailabilityZone: connect.NewClient[v1.GetAvailabilityZoneRequest, v1.GetAvailabilityZoneResponse](
-			httpClient,
-			baseURL+RegionServiceGetAvailabilityZoneProcedure,
-			connect.WithSchema(regionServiceMethods.ByName("GetAvailabilityZone")),
-			connect.WithClientOptions(opts...),
-		),
 	}
 }
 
 // regionServiceClient implements RegionServiceClient.
 type regionServiceClient struct {
-	listRegions           *connect.Client[v1.ListRegionsRequest, v1.ListRegionsResponse]
-	getRegion             *connect.Client[v1.GetRegionRequest, v1.GetRegionResponse]
-	listAvailabilityZones *connect.Client[v1.ListAvailabilityZonesRequest, v1.ListAvailabilityZonesResponse]
-	getAvailabilityZone   *connect.Client[v1.GetAvailabilityZoneRequest, v1.GetAvailabilityZoneResponse]
+	listRegions *connect.Client[v1.ListRegionsRequest, v1.ListRegionsResponse]
+	getRegion   *connect.Client[v1.GetRegionRequest, v1.GetRegionResponse]
 }
 
 // ListRegions calls enum.api.v1.RegionService.ListRegions.
@@ -111,23 +88,10 @@ func (c *regionServiceClient) GetRegion(ctx context.Context, req *connect.Reques
 	return c.getRegion.CallUnary(ctx, req)
 }
 
-// ListAvailabilityZones calls enum.api.v1.RegionService.ListAvailabilityZones.
-func (c *regionServiceClient) ListAvailabilityZones(ctx context.Context, req *connect.Request[v1.ListAvailabilityZonesRequest]) (*connect.Response[v1.ListAvailabilityZonesResponse], error) {
-	return c.listAvailabilityZones.CallUnary(ctx, req)
-}
-
-// GetAvailabilityZone calls enum.api.v1.RegionService.GetAvailabilityZone.
-func (c *regionServiceClient) GetAvailabilityZone(ctx context.Context, req *connect.Request[v1.GetAvailabilityZoneRequest]) (*connect.Response[v1.GetAvailabilityZoneResponse], error) {
-	return c.getAvailabilityZone.CallUnary(ctx, req)
-}
-
 // RegionServiceHandler is an implementation of the enum.api.v1.RegionService service.
 type RegionServiceHandler interface {
 	ListRegions(context.Context, *connect.Request[v1.ListRegionsRequest]) (*connect.Response[v1.ListRegionsResponse], error)
 	GetRegion(context.Context, *connect.Request[v1.GetRegionRequest]) (*connect.Response[v1.GetRegionResponse], error)
-	// ListAvailabilityZones lists compute availability zones.
-	ListAvailabilityZones(context.Context, *connect.Request[v1.ListAvailabilityZonesRequest]) (*connect.Response[v1.ListAvailabilityZonesResponse], error)
-	GetAvailabilityZone(context.Context, *connect.Request[v1.GetAvailabilityZoneRequest]) (*connect.Response[v1.GetAvailabilityZoneResponse], error)
 }
 
 // NewRegionServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -149,28 +113,12 @@ func NewRegionServiceHandler(svc RegionServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(regionServiceMethods.ByName("GetRegion")),
 		connect.WithHandlerOptions(opts...),
 	)
-	regionServiceListAvailabilityZonesHandler := connect.NewUnaryHandler(
-		RegionServiceListAvailabilityZonesProcedure,
-		svc.ListAvailabilityZones,
-		connect.WithSchema(regionServiceMethods.ByName("ListAvailabilityZones")),
-		connect.WithHandlerOptions(opts...),
-	)
-	regionServiceGetAvailabilityZoneHandler := connect.NewUnaryHandler(
-		RegionServiceGetAvailabilityZoneProcedure,
-		svc.GetAvailabilityZone,
-		connect.WithSchema(regionServiceMethods.ByName("GetAvailabilityZone")),
-		connect.WithHandlerOptions(opts...),
-	)
 	return "/enum.api.v1.RegionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case RegionServiceListRegionsProcedure:
 			regionServiceListRegionsHandler.ServeHTTP(w, r)
 		case RegionServiceGetRegionProcedure:
 			regionServiceGetRegionHandler.ServeHTTP(w, r)
-		case RegionServiceListAvailabilityZonesProcedure:
-			regionServiceListAvailabilityZonesHandler.ServeHTTP(w, r)
-		case RegionServiceGetAvailabilityZoneProcedure:
-			regionServiceGetAvailabilityZoneHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -186,12 +134,4 @@ func (UnimplementedRegionServiceHandler) ListRegions(context.Context, *connect.R
 
 func (UnimplementedRegionServiceHandler) GetRegion(context.Context, *connect.Request[v1.GetRegionRequest]) (*connect.Response[v1.GetRegionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("enum.api.v1.RegionService.GetRegion is not implemented"))
-}
-
-func (UnimplementedRegionServiceHandler) ListAvailabilityZones(context.Context, *connect.Request[v1.ListAvailabilityZonesRequest]) (*connect.Response[v1.ListAvailabilityZonesResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("enum.api.v1.RegionService.ListAvailabilityZones is not implemented"))
-}
-
-func (UnimplementedRegionServiceHandler) GetAvailabilityZone(context.Context, *connect.Request[v1.GetAvailabilityZoneRequest]) (*connect.Response[v1.GetAvailabilityZoneResponse], error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("enum.api.v1.RegionService.GetAvailabilityZone is not implemented"))
 }

@@ -44,9 +44,6 @@ var file_enum_api_v1_options_proto_extTypes = []protoimpl.ExtensionInfo{
 var (
 	// optional bool require_auth = 50000;
 	E_RequireAuth = &file_enum_api_v1_options_proto_extTypes[0]
-	// rate_limit is the cost class charged for calling the method: read, write
-	// or expensive.
-	//
 	// optional string rate_limit = 50002;
 	E_RateLimit = &file_enum_api_v1_options_proto_extTypes[1]
 )

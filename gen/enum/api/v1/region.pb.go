@@ -73,67 +73,14 @@ func (RegionStatus) EnumDescriptor() ([]byte, []int) {
 	return file_enum_api_v1_region_proto_rawDescGZIP(), []int{0}
 }
 
-type ZoneStatus int32
-
-const (
-	ZoneStatus_ZONE_STATUS_UNSPECIFIED ZoneStatus = 0
-	ZoneStatus_ZONE_STATUS_ACTIVE      ZoneStatus = 1
-	ZoneStatus_ZONE_STATUS_DISABLED    ZoneStatus = 2
-	ZoneStatus_ZONE_STATUS_DRAINED     ZoneStatus = 3
-)
-
-// Enum value maps for ZoneStatus.
-var (
-	ZoneStatus_name = map[int32]string{
-		0: "ZONE_STATUS_UNSPECIFIED",
-		1: "ZONE_STATUS_ACTIVE",
-		2: "ZONE_STATUS_DISABLED",
-		3: "ZONE_STATUS_DRAINED",
-	}
-	ZoneStatus_value = map[string]int32{
-		"ZONE_STATUS_UNSPECIFIED": 0,
-		"ZONE_STATUS_ACTIVE":      1,
-		"ZONE_STATUS_DISABLED":    2,
-		"ZONE_STATUS_DRAINED":     3,
-	}
-)
-
-func (x ZoneStatus) Enum() *ZoneStatus {
-	p := new(ZoneStatus)
-	*p = x
-	return p
-}
-
-func (x ZoneStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ZoneStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_enum_api_v1_region_proto_enumTypes[1].Descriptor()
-}
-
-func (ZoneStatus) Type() protoreflect.EnumType {
-	return &file_enum_api_v1_region_proto_enumTypes[1]
-}
-
-func (x ZoneStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ZoneStatus.Descriptor instead.
-func (ZoneStatus) EnumDescriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_proto_rawDescGZIP(), []int{1}
-}
-
-// Region is a metro-scale placement domain (e.g. fra).
+// Region is a metro-scale placement domain, such as `fra`.
 type Region struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Stable code used as the region id (e.g. "fra").
-	Id            string       `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code          string       `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Name          string       `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Country       string       `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
-	Status        RegionStatus `protobuf:"varint,5,opt,name=status,proto3,enum=enum.api.v1.RegionStatus" json:"status,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Country       string                 `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
+	Status        RegionStatus           `protobuf:"varint,5,opt,name=status,proto3,enum=enum.api.v1.RegionStatus" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -203,84 +150,6 @@ func (x *Region) GetStatus() RegionStatus {
 	return RegionStatus_REGION_STATUS_UNSPECIFIED
 }
 
-// Zone is an availability zone inside a region (e.g. fra-a).
-type Zone struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Stable code used as the zone id (e.g. "fra-a").
-	Id            string     `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code          string     `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	RegionId      string     `protobuf:"bytes,3,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
-	Name          string     `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	Status        ZoneStatus `protobuf:"varint,5,opt,name=status,proto3,enum=enum.api.v1.ZoneStatus" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Zone) Reset() {
-	*x = Zone{}
-	mi := &file_enum_api_v1_region_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Zone) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Zone) ProtoMessage() {}
-
-func (x *Zone) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_region_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Zone.ProtoReflect.Descriptor instead.
-func (*Zone) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *Zone) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Zone) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-func (x *Zone) GetRegionId() string {
-	if x != nil {
-		return x.RegionId
-	}
-	return ""
-}
-
-func (x *Zone) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Zone) GetStatus() ZoneStatus {
-	if x != nil {
-		return x.Status
-	}
-	return ZoneStatus_ZONE_STATUS_UNSPECIFIED
-}
-
 var File_enum_api_v1_region_proto protoreflect.FileDescriptor
 
 const file_enum_api_v1_region_proto_rawDesc = "" +
@@ -291,24 +160,12 @@ const file_enum_api_v1_region_proto_rawDesc = "" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
 	"\acountry\x18\x04 \x01(\tR\acountry\x121\n" +
-	"\x06status\x18\x05 \x01(\x0e2\x19.enum.api.v1.RegionStatusR\x06status\"\x8c\x01\n" +
-	"\x04Zone\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\x12\x1b\n" +
-	"\tregion_id\x18\x03 \x01(\tR\bregionId\x12\x12\n" +
-	"\x04name\x18\x04 \x01(\tR\x04name\x12/\n" +
-	"\x06status\x18\x05 \x01(\x0e2\x17.enum.api.v1.ZoneStatusR\x06status*~\n" +
+	"\x06status\x18\x05 \x01(\x0e2\x19.enum.api.v1.RegionStatusR\x06status*~\n" +
 	"\fRegionStatus\x12\x1d\n" +
 	"\x19REGION_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14REGION_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
 	"\x16REGION_STATUS_DISABLED\x10\x02\x12\x19\n" +
-	"\x15REGION_STATUS_DRAINED\x10\x03*t\n" +
-	"\n" +
-	"ZoneStatus\x12\x1b\n" +
-	"\x17ZONE_STATUS_UNSPECIFIED\x10\x00\x12\x16\n" +
-	"\x12ZONE_STATUS_ACTIVE\x10\x01\x12\x18\n" +
-	"\x14ZONE_STATUS_DISABLED\x10\x02\x12\x17\n" +
-	"\x13ZONE_STATUS_DRAINED\x10\x03B<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
+	"\x15REGION_STATUS_DRAINED\x10\x03B<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
 
 var (
 	file_enum_api_v1_region_proto_rawDescOnce sync.Once
@@ -322,22 +179,19 @@ func file_enum_api_v1_region_proto_rawDescGZIP() []byte {
 	return file_enum_api_v1_region_proto_rawDescData
 }
 
-var file_enum_api_v1_region_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_enum_api_v1_region_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_enum_api_v1_region_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_enum_api_v1_region_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_enum_api_v1_region_proto_goTypes = []any{
 	(RegionStatus)(0), // 0: enum.api.v1.RegionStatus
-	(ZoneStatus)(0),   // 1: enum.api.v1.ZoneStatus
-	(*Region)(nil),    // 2: enum.api.v1.Region
-	(*Zone)(nil),      // 3: enum.api.v1.Zone
+	(*Region)(nil),    // 1: enum.api.v1.Region
 }
 var file_enum_api_v1_region_proto_depIdxs = []int32{
 	0, // 0: enum.api.v1.Region.status:type_name -> enum.api.v1.RegionStatus
-	1, // 1: enum.api.v1.Zone.status:type_name -> enum.api.v1.ZoneStatus
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_enum_api_v1_region_proto_init() }
@@ -350,8 +204,8 @@ func file_enum_api_v1_region_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_enum_api_v1_region_proto_rawDesc), len(file_enum_api_v1_region_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   2,
+			NumEnums:      1,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

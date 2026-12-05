@@ -31,20 +31,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RegistrationServiceClient interface {
-	// Register creates an account and emails a verification code. The account
-	// cannot be used until the code is confirmed.
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*RegisterResponse, error)
-	// VerifyEmail confirms the code from the verification email and completes
-	// registration.
 	VerifyEmail(ctx context.Context, in *VerifyEmailRequest, opts ...grpc.CallOption) (*VerifyEmailResponse, error)
-	// ResendEmailCode sends a new verification code and invalidates the previous
-	// one.
 	ResendEmailCode(ctx context.Context, in *ResendEmailCodeRequest, opts ...grpc.CallOption) (*ResendEmailCodeResponse, error)
 	GetCaptchaConfig(ctx context.Context, in *GetCaptchaConfigRequest, opts ...grpc.CallOption) (*GetCaptchaConfigResponse, error)
 	GetRegistrationForm(ctx context.Context, in *GetRegistrationFormRequest, opts ...grpc.CallOption) (*GetRegistrationFormResponse, error)
-	// GetRegistrationStatus reports whether the email address for a registration
-	// has been verified. Poll it with the token from Register while waiting for
-	// the address to be confirmed.
 	GetRegistrationStatus(ctx context.Context, in *GetRegistrationStatusRequest, opts ...grpc.CallOption) (*GetRegistrationStatusResponse, error)
 }
 
@@ -120,20 +111,11 @@ func (c *registrationServiceClient) GetRegistrationStatus(ctx context.Context, i
 // All implementations must embed UnimplementedRegistrationServiceServer
 // for forward compatibility.
 type RegistrationServiceServer interface {
-	// Register creates an account and emails a verification code. The account
-	// cannot be used until the code is confirmed.
 	Register(context.Context, *RegisterRequest) (*RegisterResponse, error)
-	// VerifyEmail confirms the code from the verification email and completes
-	// registration.
 	VerifyEmail(context.Context, *VerifyEmailRequest) (*VerifyEmailResponse, error)
-	// ResendEmailCode sends a new verification code and invalidates the previous
-	// one.
 	ResendEmailCode(context.Context, *ResendEmailCodeRequest) (*ResendEmailCodeResponse, error)
 	GetCaptchaConfig(context.Context, *GetCaptchaConfigRequest) (*GetCaptchaConfigResponse, error)
 	GetRegistrationForm(context.Context, *GetRegistrationFormRequest) (*GetRegistrationFormResponse, error)
-	// GetRegistrationStatus reports whether the email address for a registration
-	// has been verified. Poll it with the token from Register while waiting for
-	// the address to be confirmed.
 	GetRegistrationStatus(context.Context, *GetRegistrationStatusRequest) (*GetRegistrationStatusResponse, error)
 	mustEmbedUnimplementedRegistrationServiceServer()
 }

@@ -55,20 +55,11 @@ const (
 
 // RegistrationServiceClient is a client for the enum.api.v1.RegistrationService service.
 type RegistrationServiceClient interface {
-	// Register creates an account and emails a verification code. The account
-	// cannot be used until the code is confirmed.
 	Register(context.Context, *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error)
-	// VerifyEmail confirms the code from the verification email and completes
-	// registration.
 	VerifyEmail(context.Context, *connect.Request[v1.VerifyEmailRequest]) (*connect.Response[v1.VerifyEmailResponse], error)
-	// ResendEmailCode sends a new verification code and invalidates the previous
-	// one.
 	ResendEmailCode(context.Context, *connect.Request[v1.ResendEmailCodeRequest]) (*connect.Response[v1.ResendEmailCodeResponse], error)
 	GetCaptchaConfig(context.Context, *connect.Request[v1.GetCaptchaConfigRequest]) (*connect.Response[v1.GetCaptchaConfigResponse], error)
 	GetRegistrationForm(context.Context, *connect.Request[v1.GetRegistrationFormRequest]) (*connect.Response[v1.GetRegistrationFormResponse], error)
-	// GetRegistrationStatus reports whether the email address for a registration
-	// has been verified. Poll it with the token from Register while waiting for
-	// the address to be confirmed.
 	GetRegistrationStatus(context.Context, *connect.Request[v1.GetRegistrationStatusRequest]) (*connect.Response[v1.GetRegistrationStatusResponse], error)
 }
 
@@ -164,20 +155,11 @@ func (c *registrationServiceClient) GetRegistrationStatus(ctx context.Context, r
 
 // RegistrationServiceHandler is an implementation of the enum.api.v1.RegistrationService service.
 type RegistrationServiceHandler interface {
-	// Register creates an account and emails a verification code. The account
-	// cannot be used until the code is confirmed.
 	Register(context.Context, *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error)
-	// VerifyEmail confirms the code from the verification email and completes
-	// registration.
 	VerifyEmail(context.Context, *connect.Request[v1.VerifyEmailRequest]) (*connect.Response[v1.VerifyEmailResponse], error)
-	// ResendEmailCode sends a new verification code and invalidates the previous
-	// one.
 	ResendEmailCode(context.Context, *connect.Request[v1.ResendEmailCodeRequest]) (*connect.Response[v1.ResendEmailCodeResponse], error)
 	GetCaptchaConfig(context.Context, *connect.Request[v1.GetCaptchaConfigRequest]) (*connect.Response[v1.GetCaptchaConfigResponse], error)
 	GetRegistrationForm(context.Context, *connect.Request[v1.GetRegistrationFormRequest]) (*connect.Response[v1.GetRegistrationFormResponse], error)
-	// GetRegistrationStatus reports whether the email address for a registration
-	// has been verified. Poll it with the token from Register while waiting for
-	// the address to be confirmed.
 	GetRegistrationStatus(context.Context, *connect.Request[v1.GetRegistrationStatusRequest]) (*connect.Response[v1.GetRegistrationStatusResponse], error)
 }
 

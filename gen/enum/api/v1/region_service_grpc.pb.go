@@ -19,10 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RegionService_ListRegions_FullMethodName           = "/enum.api.v1.RegionService/ListRegions"
-	RegionService_GetRegion_FullMethodName             = "/enum.api.v1.RegionService/GetRegion"
-	RegionService_ListAvailabilityZones_FullMethodName = "/enum.api.v1.RegionService/ListAvailabilityZones"
-	RegionService_GetAvailabilityZone_FullMethodName   = "/enum.api.v1.RegionService/GetAvailabilityZone"
+	RegionService_ListRegions_FullMethodName = "/enum.api.v1.RegionService/ListRegions"
+	RegionService_GetRegion_FullMethodName   = "/enum.api.v1.RegionService/GetRegion"
 )
 
 // RegionServiceClient is the client API for RegionService service.
@@ -31,9 +29,6 @@ const (
 type RegionServiceClient interface {
 	ListRegions(ctx context.Context, in *ListRegionsRequest, opts ...grpc.CallOption) (*ListRegionsResponse, error)
 	GetRegion(ctx context.Context, in *GetRegionRequest, opts ...grpc.CallOption) (*GetRegionResponse, error)
-	// ListAvailabilityZones lists compute availability zones.
-	ListAvailabilityZones(ctx context.Context, in *ListAvailabilityZonesRequest, opts ...grpc.CallOption) (*ListAvailabilityZonesResponse, error)
-	GetAvailabilityZone(ctx context.Context, in *GetAvailabilityZoneRequest, opts ...grpc.CallOption) (*GetAvailabilityZoneResponse, error)
 }
 
 type regionServiceClient struct {
@@ -64,35 +59,12 @@ func (c *regionServiceClient) GetRegion(ctx context.Context, in *GetRegionReques
 	return out, nil
 }
 
-func (c *regionServiceClient) ListAvailabilityZones(ctx context.Context, in *ListAvailabilityZonesRequest, opts ...grpc.CallOption) (*ListAvailabilityZonesResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListAvailabilityZonesResponse)
-	err := c.cc.Invoke(ctx, RegionService_ListAvailabilityZones_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *regionServiceClient) GetAvailabilityZone(ctx context.Context, in *GetAvailabilityZoneRequest, opts ...grpc.CallOption) (*GetAvailabilityZoneResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetAvailabilityZoneResponse)
-	err := c.cc.Invoke(ctx, RegionService_GetAvailabilityZone_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // RegionServiceServer is the server API for RegionService service.
 // All implementations must embed UnimplementedRegionServiceServer
 // for forward compatibility.
 type RegionServiceServer interface {
 	ListRegions(context.Context, *ListRegionsRequest) (*ListRegionsResponse, error)
 	GetRegion(context.Context, *GetRegionRequest) (*GetRegionResponse, error)
-	// ListAvailabilityZones lists compute availability zones.
-	ListAvailabilityZones(context.Context, *ListAvailabilityZonesRequest) (*ListAvailabilityZonesResponse, error)
-	GetAvailabilityZone(context.Context, *GetAvailabilityZoneRequest) (*GetAvailabilityZoneResponse, error)
 	mustEmbedUnimplementedRegionServiceServer()
 }
 
@@ -108,12 +80,6 @@ func (UnimplementedRegionServiceServer) ListRegions(context.Context, *ListRegion
 }
 func (UnimplementedRegionServiceServer) GetRegion(context.Context, *GetRegionRequest) (*GetRegionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRegion not implemented")
-}
-func (UnimplementedRegionServiceServer) ListAvailabilityZones(context.Context, *ListAvailabilityZonesRequest) (*ListAvailabilityZonesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAvailabilityZones not implemented")
-}
-func (UnimplementedRegionServiceServer) GetAvailabilityZone(context.Context, *GetAvailabilityZoneRequest) (*GetAvailabilityZoneResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetAvailabilityZone not implemented")
 }
 func (UnimplementedRegionServiceServer) mustEmbedUnimplementedRegionServiceServer() {}
 func (UnimplementedRegionServiceServer) testEmbeddedByValue()                       {}
@@ -172,42 +138,6 @@ func _RegionService_GetRegion_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _RegionService_ListAvailabilityZones_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListAvailabilityZonesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RegionServiceServer).ListAvailabilityZones(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RegionService_ListAvailabilityZones_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RegionServiceServer).ListAvailabilityZones(ctx, req.(*ListAvailabilityZonesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RegionService_GetAvailabilityZone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetAvailabilityZoneRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RegionServiceServer).GetAvailabilityZone(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RegionService_GetAvailabilityZone_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RegionServiceServer).GetAvailabilityZone(ctx, req.(*GetAvailabilityZoneRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // RegionService_ServiceDesc is the grpc.ServiceDesc for RegionService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -222,14 +152,6 @@ var RegionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRegion",
 			Handler:    _RegionService_GetRegion_Handler,
-		},
-		{
-			MethodName: "ListAvailabilityZones",
-			Handler:    _RegionService_ListAvailabilityZones_Handler,
-		},
-		{
-			MethodName: "GetAvailabilityZone",
-			Handler:    _RegionService_GetAvailabilityZone_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

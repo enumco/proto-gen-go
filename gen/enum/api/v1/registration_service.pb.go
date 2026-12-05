@@ -177,372 +177,24 @@ func (*RegistrationFormAnswer_Text) isRegistrationFormAnswer_Answer() {}
 
 func (*RegistrationFormAnswer_Accepted) isRegistrationFormAnswer_Answer() {}
 
-type RegisterRequest struct {
-	state   protoimpl.MessageState    `protogen:"open.v1"`
-	Answers []*RegistrationFormAnswer `protobuf:"bytes,1,rep,name=answers,proto3" json:"answers,omitempty"`
-	// Solution from the captcha widget on the register form.
-	CaptchaToken  string `protobuf:"bytes,2,opt,name=captcha_token,json=captchaToken,proto3" json:"captcha_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RegisterRequest) Reset() {
-	*x = RegisterRequest{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RegisterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RegisterRequest) ProtoMessage() {}
-
-func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
-func (*RegisterRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *RegisterRequest) GetAnswers() []*RegistrationFormAnswer {
-	if x != nil {
-		return x.Answers
-	}
-	return nil
-}
-
-func (x *RegisterRequest) GetCaptchaToken() string {
-	if x != nil {
-		return x.CaptchaToken
-	}
-	return ""
-}
-
-type RegisterResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Opaque token for this registration. Pass it to GetRegistrationStatus to
-	// check whether the email address has been verified.
-	RegistrationToken string `protobuf:"bytes,1,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *RegisterResponse) Reset() {
-	*x = RegisterResponse{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RegisterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RegisterResponse) ProtoMessage() {}
-
-func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
-func (*RegisterResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *RegisterResponse) GetRegistrationToken() string {
-	if x != nil {
-		return x.RegistrationToken
-	}
-	return ""
-}
-
-type VerifyEmailRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Email string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	// The code from the verification email.
-	Code          string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *VerifyEmailRequest) Reset() {
-	*x = VerifyEmailRequest{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *VerifyEmailRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*VerifyEmailRequest) ProtoMessage() {}
-
-func (x *VerifyEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use VerifyEmailRequest.ProtoReflect.Descriptor instead.
-func (*VerifyEmailRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *VerifyEmailRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-func (x *VerifyEmailRequest) GetCode() string {
-	if x != nil {
-		return x.Code
-	}
-	return ""
-}
-
-type VerifyEmailResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *VerifyEmailResponse) Reset() {
-	*x = VerifyEmailResponse{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *VerifyEmailResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*VerifyEmailResponse) ProtoMessage() {}
-
-func (x *VerifyEmailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use VerifyEmailResponse.ProtoReflect.Descriptor instead.
-func (*VerifyEmailResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{4}
-}
-
-type ResendEmailCodeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResendEmailCodeRequest) Reset() {
-	*x = ResendEmailCodeRequest{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResendEmailCodeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResendEmailCodeRequest) ProtoMessage() {}
-
-func (x *ResendEmailCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResendEmailCodeRequest.ProtoReflect.Descriptor instead.
-func (*ResendEmailCodeRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *ResendEmailCodeRequest) GetEmail() string {
-	if x != nil {
-		return x.Email
-	}
-	return ""
-}
-
-type ResendEmailCodeResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ResendEmailCodeResponse) Reset() {
-	*x = ResendEmailCodeResponse{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ResendEmailCodeResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ResendEmailCodeResponse) ProtoMessage() {}
-
-func (x *ResendEmailCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ResendEmailCodeResponse.ProtoReflect.Descriptor instead.
-func (*ResendEmailCodeResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{6}
-}
-
-type GetCaptchaConfigRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetCaptchaConfigRequest) Reset() {
-	*x = GetCaptchaConfigRequest{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetCaptchaConfigRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetCaptchaConfigRequest) ProtoMessage() {}
-
-func (x *GetCaptchaConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetCaptchaConfigRequest.ProtoReflect.Descriptor instead.
-func (*GetCaptchaConfigRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{7}
-}
-
-type GetCaptchaConfigResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Sitekey       string                 `protobuf:"bytes,1,opt,name=sitekey,proto3" json:"sitekey,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetCaptchaConfigResponse) Reset() {
-	*x = GetCaptchaConfigResponse{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetCaptchaConfigResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetCaptchaConfigResponse) ProtoMessage() {}
-
-func (x *GetCaptchaConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetCaptchaConfigResponse.ProtoReflect.Descriptor instead.
-func (*GetCaptchaConfigResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *GetCaptchaConfigResponse) GetSitekey() string {
-	if x != nil {
-		return x.Sitekey
-	}
-	return ""
-}
-
 type RegistrationFormItem struct {
 	state         protoimpl.MessageState   `protogen:"open.v1"`
 	Key           string                   `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	Type          RegistrationFormItemType `protobuf:"varint,2,opt,name=type,proto3,enum=enum.api.v1.RegistrationFormItemType" json:"type,omitempty"`
 	Label         string                   `protobuf:"bytes,3,opt,name=label,proto3" json:"label,omitempty"`
 	Placeholder   string                   `protobuf:"bytes,4,opt,name=placeholder,proto3" json:"placeholder,omitempty"`
-	DefaultValue  string                   `protobuf:"bytes,9,opt,name=default_value,json=defaultValue,proto3" json:"default_value,omitempty"`
 	Url           string                   `protobuf:"bytes,5,opt,name=url,proto3" json:"url,omitempty"`
 	UrlLabel      string                   `protobuf:"bytes,6,opt,name=url_label,json=urlLabel,proto3" json:"url_label,omitempty"`
 	Required      bool                     `protobuf:"varint,7,opt,name=required,proto3" json:"required,omitempty"`
 	Version       string                   `protobuf:"bytes,8,opt,name=version,proto3" json:"version,omitempty"`
+	DefaultValue  string                   `protobuf:"bytes,9,opt,name=default_value,json=defaultValue,proto3" json:"default_value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RegistrationFormItem) Reset() {
 	*x = RegistrationFormItem{}
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[9]
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +206,7 @@ func (x *RegistrationFormItem) String() string {
 func (*RegistrationFormItem) ProtoMessage() {}
 
 func (x *RegistrationFormItem) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_registration_service_proto_msgTypes[9]
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +219,7 @@ func (x *RegistrationFormItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegistrationFormItem.ProtoReflect.Descriptor instead.
 func (*RegistrationFormItem) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{9}
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *RegistrationFormItem) GetKey() string {
@@ -598,13 +250,6 @@ func (x *RegistrationFormItem) GetPlaceholder() string {
 	return ""
 }
 
-func (x *RegistrationFormItem) GetDefaultValue() string {
-	if x != nil {
-		return x.DefaultValue
-	}
-	return ""
-}
-
 func (x *RegistrationFormItem) GetUrl() string {
 	if x != nil {
 		return x.Url
@@ -629,6 +274,359 @@ func (x *RegistrationFormItem) GetRequired() bool {
 func (x *RegistrationFormItem) GetVersion() string {
 	if x != nil {
 		return x.Version
+	}
+	return ""
+}
+
+func (x *RegistrationFormItem) GetDefaultValue() string {
+	if x != nil {
+		return x.DefaultValue
+	}
+	return ""
+}
+
+type RegisterRequest struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Answers       []*RegistrationFormAnswer `protobuf:"bytes,1,rep,name=answers,proto3" json:"answers,omitempty"`
+	CaptchaToken  string                    `protobuf:"bytes,2,opt,name=captcha_token,json=captchaToken,proto3" json:"captcha_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegisterRequest) Reset() {
+	*x = RegisterRequest{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterRequest) ProtoMessage() {}
+
+func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
+func (*RegisterRequest) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *RegisterRequest) GetAnswers() []*RegistrationFormAnswer {
+	if x != nil {
+		return x.Answers
+	}
+	return nil
+}
+
+func (x *RegisterRequest) GetCaptchaToken() string {
+	if x != nil {
+		return x.CaptchaToken
+	}
+	return ""
+}
+
+type RegisterResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Pass to GetRegistrationStatus to check whether the email address is
+	// verified.
+	RegistrationToken string `protobuf:"bytes,1,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *RegisterResponse) Reset() {
+	*x = RegisterResponse{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterResponse) ProtoMessage() {}
+
+func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
+func (*RegisterResponse) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RegisterResponse) GetRegistrationToken() string {
+	if x != nil {
+		return x.RegistrationToken
+	}
+	return ""
+}
+
+type VerifyEmailRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyEmailRequest) Reset() {
+	*x = VerifyEmailRequest{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyEmailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyEmailRequest) ProtoMessage() {}
+
+func (x *VerifyEmailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyEmailRequest.ProtoReflect.Descriptor instead.
+func (*VerifyEmailRequest) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *VerifyEmailRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *VerifyEmailRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+type VerifyEmailResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyEmailResponse) Reset() {
+	*x = VerifyEmailResponse{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyEmailResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyEmailResponse) ProtoMessage() {}
+
+func (x *VerifyEmailResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyEmailResponse.ProtoReflect.Descriptor instead.
+func (*VerifyEmailResponse) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{5}
+}
+
+type ResendEmailCodeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResendEmailCodeRequest) Reset() {
+	*x = ResendEmailCodeRequest{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResendEmailCodeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResendEmailCodeRequest) ProtoMessage() {}
+
+func (x *ResendEmailCodeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResendEmailCodeRequest.ProtoReflect.Descriptor instead.
+func (*ResendEmailCodeRequest) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ResendEmailCodeRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type ResendEmailCodeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResendEmailCodeResponse) Reset() {
+	*x = ResendEmailCodeResponse{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResendEmailCodeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResendEmailCodeResponse) ProtoMessage() {}
+
+func (x *ResendEmailCodeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResendEmailCodeResponse.ProtoReflect.Descriptor instead.
+func (*ResendEmailCodeResponse) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{7}
+}
+
+type GetCaptchaConfigRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCaptchaConfigRequest) Reset() {
+	*x = GetCaptchaConfigRequest{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCaptchaConfigRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCaptchaConfigRequest) ProtoMessage() {}
+
+func (x *GetCaptchaConfigRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCaptchaConfigRequest.ProtoReflect.Descriptor instead.
+func (*GetCaptchaConfigRequest) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{8}
+}
+
+type GetCaptchaConfigResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sitekey       string                 `protobuf:"bytes,1,opt,name=sitekey,proto3" json:"sitekey,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCaptchaConfigResponse) Reset() {
+	*x = GetCaptchaConfigResponse{}
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCaptchaConfigResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCaptchaConfigResponse) ProtoMessage() {}
+
+func (x *GetCaptchaConfigResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_enum_api_v1_registration_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCaptchaConfigResponse.ProtoReflect.Descriptor instead.
+func (*GetCaptchaConfigResponse) Descriptor() ([]byte, []int) {
+	return file_enum_api_v1_registration_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetCaptchaConfigResponse) GetSitekey() string {
+	if x != nil {
+		return x.Sitekey
 	}
 	return ""
 }
@@ -714,9 +712,8 @@ func (x *GetRegistrationFormResponse) GetItems() []*RegistrationFormItem {
 }
 
 type GetRegistrationStatusRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// The token returned by Register.
-	RegistrationToken string `protobuf:"bytes,1,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	RegistrationToken string                 `protobuf:"bytes,1,opt,name=registration_token,json=registrationToken,proto3" json:"registration_token,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -759,9 +756,8 @@ func (x *GetRegistrationStatusRequest) GetRegistrationToken() string {
 }
 
 type GetRegistrationStatusResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Whether the email address for this registration has been verified.
-	EmailVerified bool `protobuf:"varint,1,opt,name=email_verified,json=emailVerified,proto3" json:"email_verified,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EmailVerified bool                   `protobuf:"varint,1,opt,name=email_verified,json=emailVerified,proto3" json:"email_verified,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -807,17 +803,26 @@ var File_enum_api_v1_registration_service_proto protoreflect.FileDescriptor
 
 const file_enum_api_v1_registration_service_proto_rawDesc = "" +
 	"\n" +
-	"&enum/api/v1/registration_service.proto\x12\venum.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bopenapiv3/annotations.proto\x1a\x19enum/api/v1/options.proto\"\xa0\x01\n" +
+	"&enum/api/v1/registration_service.proto\x12\venum.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x19enum/api/v1/options.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bopenapiv3/annotations.proto\"\xa0\x01\n" +
 	"\x16RegistrationFormAnswer\x12\x1b\n" +
 	"\x03key\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x03key\x12!\n" +
 	"\aversion\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18@R\aversion\x12\x1e\n" +
 	"\x04text\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x02H\x00R\x04text\x12\x1c\n" +
 	"\baccepted\x18\x04 \x01(\bH\x00R\bacceptedB\b\n" +
-	"\x06answer\"\x81\x01\n" +
+	"\x06answer\"\xa5\x02\n" +
+	"\x14RegistrationFormItem\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
+	"\x04type\x18\x02 \x01(\x0e2%.enum.api.v1.RegistrationFormItemTypeR\x04type\x12\x14\n" +
+	"\x05label\x18\x03 \x01(\tR\x05label\x12 \n" +
+	"\vplaceholder\x18\x04 \x01(\tR\vplaceholder\x12\x10\n" +
+	"\x03url\x18\x05 \x01(\tR\x03url\x12\x1b\n" +
+	"\turl_label\x18\x06 \x01(\tR\burlLabel\x12\x1a\n" +
+	"\brequired\x18\a \x01(\bR\brequired\x12\x18\n" +
+	"\aversion\x18\b \x01(\tR\aversion\x12#\n" +
+	"\rdefault_value\x18\t \x01(\tR\fdefaultValue\"\x7f\n" +
 	"\x0fRegisterRequest\x12=\n" +
-	"\aanswers\x18\x01 \x03(\v2#.enum.api.v1.RegistrationFormAnswerR\aanswers\x12/\n" +
-	"\rcaptcha_token\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\fcaptchaToken\"A\n" +
+	"\aanswers\x18\x01 \x03(\v2#.enum.api.v1.RegistrationFormAnswerR\aanswers\x12-\n" +
+	"\rcaptcha_token\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\fcaptchaToken\"A\n" +
 	"\x10RegisterResponse\x12-\n" +
 	"\x12registration_token\x18\x01 \x01(\tR\x11registrationToken\"R\n" +
 	"\x12VerifyEmailRequest\x12\x1d\n" +
@@ -829,17 +834,7 @@ const file_enum_api_v1_registration_service_proto_rawDesc = "" +
 	"\x17ResendEmailCodeResponse\"\x19\n" +
 	"\x17GetCaptchaConfigRequest\"4\n" +
 	"\x18GetCaptchaConfigResponse\x12\x18\n" +
-	"\asitekey\x18\x01 \x01(\tR\asitekey\"\xa5\x02\n" +
-	"\x14RegistrationFormItem\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
-	"\x04type\x18\x02 \x01(\x0e2%.enum.api.v1.RegistrationFormItemTypeR\x04type\x12\x14\n" +
-	"\x05label\x18\x03 \x01(\tR\x05label\x12 \n" +
-	"\vplaceholder\x18\x04 \x01(\tR\vplaceholder\x12#\n" +
-	"\rdefault_value\x18\t \x01(\tR\fdefaultValue\x12\x10\n" +
-	"\x03url\x18\x05 \x01(\tR\x03url\x12\x1b\n" +
-	"\turl_label\x18\x06 \x01(\tR\burlLabel\x12\x1a\n" +
-	"\brequired\x18\a \x01(\bR\brequired\x12\x18\n" +
-	"\aversion\x18\b \x01(\tR\aversion\"\x1c\n" +
+	"\asitekey\x18\x01 \x01(\tR\asitekey\"\x1c\n" +
 	"\x1aGetRegistrationFormRequest\"V\n" +
 	"\x1bGetRegistrationFormResponse\x127\n" +
 	"\x05items\x18\x01 \x03(\v2!.enum.api.v1.RegistrationFormItemR\x05items\"Y\n" +
@@ -853,15 +848,96 @@ const file_enum_api_v1_registration_service_proto_rawDesc = "" +
 	" REGISTRATION_FORM_ITEM_TYPE_TEXT\x10\x01\x12%\n" +
 	"!REGISTRATION_FORM_ITEM_TYPE_EMAIL\x10\x02\x12(\n" +
 	"$REGISTRATION_FORM_ITEM_TYPE_PASSWORD\x10\x03\x12(\n" +
-	"$REGISTRATION_FORM_ITEM_TYPE_CHECKBOX\x10\x042\x95\t\n" +
-	"\x13RegistrationService\x12\x9b\x01\n" +
-	"\bRegister\x12\x1c.enum.api.v1.RegisterRequest\x1a\x1d.enum.api.v1.RegisterResponse\"R\xbaG\n" +
-	"\x12\bRegister\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x02.:\x01*\")/enum.api.v1.RegistrationService/Register\x12\xab\x01\n" +
-	"\vVerifyEmail\x12\x1f.enum.api.v1.VerifyEmailRequest\x1a .enum.api.v1.VerifyEmailResponse\"Y\xbaG\x0e\x12\fVerify Email\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x021:\x01*\",/enum.api.v1.RegistrationService/VerifyEmail\x12\xc0\x01\n" +
-	"\x0fResendEmailCode\x12#.enum.api.v1.ResendEmailCodeRequest\x1a$.enum.api.v1.ResendEmailCodeResponse\"b\xbaG\x13\x12\x11Resend Email Code\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x025:\x01*\"0/enum.api.v1.RegistrationService/ResendEmailCode\x12\xc0\x01\n" +
-	"\x10GetCaptchaConfig\x12$.enum.api.v1.GetCaptchaConfigRequest\x1a%.enum.api.v1.GetCaptchaConfigResponse\"_\xbaG\x14\x12\x12Get Captcha Config\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x026:\x01*\"1/enum.api.v1.RegistrationService/GetCaptchaConfig\x12\xcf\x01\n" +
-	"\x13GetRegistrationForm\x12'.enum.api.v1.GetRegistrationFormRequest\x1a(.enum.api.v1.GetRegistrationFormResponse\"e\xbaG\x17\x12\x15Get Registration Form\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x029:\x01*\"4/enum.api.v1.RegistrationService/GetRegistrationForm\x12\xd9\x01\n" +
-	"\x15GetRegistrationStatus\x12).enum.api.v1.GetRegistrationStatusRequest\x1a*.enum.api.v1.GetRegistrationStatusResponse\"i\xbaG\x19\x12\x17Get Registration Status\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02;:\x01*\"6/enum.api.v1.RegistrationService/GetRegistrationStatusB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
+	"$REGISTRATION_FORM_ITEM_TYPE_CHECKBOX\x10\x042\xe7\x18\n" +
+	"\x13RegistrationService\x12\xf0\x03\n" +
+	"\bRegister\x12\x1c.enum.api.v1.RegisterRequest\x1a\x1d.enum.api.v1.RegisterResponse\"\xa6\x03\xbaG\xdd\x02\x12\bRegisterB\xd0\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12*\n" +
+	"\x03409\x12#\x12!\n" +
+	"\x1f#/components/responses/Conflict\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x02.:\x01*\")/enum.api.v1.RegistrationService/Register\x12\xac\x04\n" +
+	"\vVerifyEmail\x12\x1f.enum.api.v1.VerifyEmailRequest\x1a .enum.api.v1.VerifyEmailResponse\"\xd9\x03\xbaG\x8d\x03\x12\fVerify EmailB\xfc\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12*\n" +
+	"\x03404\x12#\x12!\n" +
+	"\x1f#/components/responses/NotFound\x12*\n" +
+	"\x03409\x12#\x12!\n" +
+	"\x1f#/components/responses/Conflict\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x021:\x01*\",/enum.api.v1.RegistrationService/VerifyEmail\x12\xc1\x04\n" +
+	"\x0fResendEmailCode\x12#.enum.api.v1.ResendEmailCodeRequest\x1a$.enum.api.v1.ResendEmailCodeResponse\"\xe2\x03\xbaG\x92\x03\x12\x11Resend Email CodeB\xfc\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12*\n" +
+	"\x03404\x12#\x12!\n" +
+	"\x1f#/components/responses/NotFound\x12*\n" +
+	"\x03409\x12#\x12!\n" +
+	"\x1f#/components/responses/Conflict\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\texpensive\x82\xd3\xe4\x93\x025:\x01*\"0/enum.api.v1.RegistrationService/ResendEmailCode\x12\xe9\x03\n" +
+	"\x10GetCaptchaConfig\x12$.enum.api.v1.GetCaptchaConfigRequest\x1a%.enum.api.v1.GetCaptchaConfigResponse\"\x87\x03\xbaG\xbb\x02\x12\x12Get Captcha ConfigB\xa4\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x026:\x01*\"1/enum.api.v1.RegistrationService/GetCaptchaConfig\x12\xf8\x03\n" +
+	"\x13GetRegistrationForm\x12'.enum.api.v1.GetRegistrationFormRequest\x1a(.enum.api.v1.GetRegistrationFormResponse\"\x8d\x03\xbaG\xbe\x02\x12\x15Get Registration FormB\xa4\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x029:\x01*\"4/enum.api.v1.RegistrationService/GetRegistrationForm\x12\x82\x04\n" +
+	"\x15GetRegistrationStatus\x12).enum.api.v1.GetRegistrationStatusRequest\x1a*.enum.api.v1.GetRegistrationStatusResponse\"\x91\x03\xbaG\xc0\x02\x12\x17Get Registration StatusB\xa4\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x80\xb5\x18\x00\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02;:\x01*\"6/enum.api.v1.RegistrationService/GetRegistrationStatusB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
 
 var (
 	file_enum_api_v1_registration_service_proto_rawDescOnce sync.Once
@@ -880,34 +956,34 @@ var file_enum_api_v1_registration_service_proto_msgTypes = make([]protoimpl.Mess
 var file_enum_api_v1_registration_service_proto_goTypes = []any{
 	(RegistrationFormItemType)(0),         // 0: enum.api.v1.RegistrationFormItemType
 	(*RegistrationFormAnswer)(nil),        // 1: enum.api.v1.RegistrationFormAnswer
-	(*RegisterRequest)(nil),               // 2: enum.api.v1.RegisterRequest
-	(*RegisterResponse)(nil),              // 3: enum.api.v1.RegisterResponse
-	(*VerifyEmailRequest)(nil),            // 4: enum.api.v1.VerifyEmailRequest
-	(*VerifyEmailResponse)(nil),           // 5: enum.api.v1.VerifyEmailResponse
-	(*ResendEmailCodeRequest)(nil),        // 6: enum.api.v1.ResendEmailCodeRequest
-	(*ResendEmailCodeResponse)(nil),       // 7: enum.api.v1.ResendEmailCodeResponse
-	(*GetCaptchaConfigRequest)(nil),       // 8: enum.api.v1.GetCaptchaConfigRequest
-	(*GetCaptchaConfigResponse)(nil),      // 9: enum.api.v1.GetCaptchaConfigResponse
-	(*RegistrationFormItem)(nil),          // 10: enum.api.v1.RegistrationFormItem
+	(*RegistrationFormItem)(nil),          // 2: enum.api.v1.RegistrationFormItem
+	(*RegisterRequest)(nil),               // 3: enum.api.v1.RegisterRequest
+	(*RegisterResponse)(nil),              // 4: enum.api.v1.RegisterResponse
+	(*VerifyEmailRequest)(nil),            // 5: enum.api.v1.VerifyEmailRequest
+	(*VerifyEmailResponse)(nil),           // 6: enum.api.v1.VerifyEmailResponse
+	(*ResendEmailCodeRequest)(nil),        // 7: enum.api.v1.ResendEmailCodeRequest
+	(*ResendEmailCodeResponse)(nil),       // 8: enum.api.v1.ResendEmailCodeResponse
+	(*GetCaptchaConfigRequest)(nil),       // 9: enum.api.v1.GetCaptchaConfigRequest
+	(*GetCaptchaConfigResponse)(nil),      // 10: enum.api.v1.GetCaptchaConfigResponse
 	(*GetRegistrationFormRequest)(nil),    // 11: enum.api.v1.GetRegistrationFormRequest
 	(*GetRegistrationFormResponse)(nil),   // 12: enum.api.v1.GetRegistrationFormResponse
 	(*GetRegistrationStatusRequest)(nil),  // 13: enum.api.v1.GetRegistrationStatusRequest
 	(*GetRegistrationStatusResponse)(nil), // 14: enum.api.v1.GetRegistrationStatusResponse
 }
 var file_enum_api_v1_registration_service_proto_depIdxs = []int32{
-	1,  // 0: enum.api.v1.RegisterRequest.answers:type_name -> enum.api.v1.RegistrationFormAnswer
-	0,  // 1: enum.api.v1.RegistrationFormItem.type:type_name -> enum.api.v1.RegistrationFormItemType
-	10, // 2: enum.api.v1.GetRegistrationFormResponse.items:type_name -> enum.api.v1.RegistrationFormItem
-	2,  // 3: enum.api.v1.RegistrationService.Register:input_type -> enum.api.v1.RegisterRequest
-	4,  // 4: enum.api.v1.RegistrationService.VerifyEmail:input_type -> enum.api.v1.VerifyEmailRequest
-	6,  // 5: enum.api.v1.RegistrationService.ResendEmailCode:input_type -> enum.api.v1.ResendEmailCodeRequest
-	8,  // 6: enum.api.v1.RegistrationService.GetCaptchaConfig:input_type -> enum.api.v1.GetCaptchaConfigRequest
+	0,  // 0: enum.api.v1.RegistrationFormItem.type:type_name -> enum.api.v1.RegistrationFormItemType
+	1,  // 1: enum.api.v1.RegisterRequest.answers:type_name -> enum.api.v1.RegistrationFormAnswer
+	2,  // 2: enum.api.v1.GetRegistrationFormResponse.items:type_name -> enum.api.v1.RegistrationFormItem
+	3,  // 3: enum.api.v1.RegistrationService.Register:input_type -> enum.api.v1.RegisterRequest
+	5,  // 4: enum.api.v1.RegistrationService.VerifyEmail:input_type -> enum.api.v1.VerifyEmailRequest
+	7,  // 5: enum.api.v1.RegistrationService.ResendEmailCode:input_type -> enum.api.v1.ResendEmailCodeRequest
+	9,  // 6: enum.api.v1.RegistrationService.GetCaptchaConfig:input_type -> enum.api.v1.GetCaptchaConfigRequest
 	11, // 7: enum.api.v1.RegistrationService.GetRegistrationForm:input_type -> enum.api.v1.GetRegistrationFormRequest
 	13, // 8: enum.api.v1.RegistrationService.GetRegistrationStatus:input_type -> enum.api.v1.GetRegistrationStatusRequest
-	3,  // 9: enum.api.v1.RegistrationService.Register:output_type -> enum.api.v1.RegisterResponse
-	5,  // 10: enum.api.v1.RegistrationService.VerifyEmail:output_type -> enum.api.v1.VerifyEmailResponse
-	7,  // 11: enum.api.v1.RegistrationService.ResendEmailCode:output_type -> enum.api.v1.ResendEmailCodeResponse
-	9,  // 12: enum.api.v1.RegistrationService.GetCaptchaConfig:output_type -> enum.api.v1.GetCaptchaConfigResponse
+	4,  // 9: enum.api.v1.RegistrationService.Register:output_type -> enum.api.v1.RegisterResponse
+	6,  // 10: enum.api.v1.RegistrationService.VerifyEmail:output_type -> enum.api.v1.VerifyEmailResponse
+	8,  // 11: enum.api.v1.RegistrationService.ResendEmailCode:output_type -> enum.api.v1.ResendEmailCodeResponse
+	10, // 12: enum.api.v1.RegistrationService.GetCaptchaConfig:output_type -> enum.api.v1.GetCaptchaConfigResponse
 	12, // 13: enum.api.v1.RegistrationService.GetRegistrationForm:output_type -> enum.api.v1.GetRegistrationFormResponse
 	14, // 14: enum.api.v1.RegistrationService.GetRegistrationStatus:output_type -> enum.api.v1.GetRegistrationStatusResponse
 	9,  // [9:15] is the sub-list for method output_type

@@ -192,212 +192,48 @@ func (x *GetRegionResponse) GetRegion() *Region {
 	return nil
 }
 
-// ListAvailabilityZonesRequest lists availability zones.
-type ListAvailabilityZonesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Optional region filter. When empty, returns zones across all regions.
-	RegionId      string `protobuf:"bytes,1,opt,name=region_id,json=regionId,proto3" json:"region_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListAvailabilityZonesRequest) Reset() {
-	*x = ListAvailabilityZonesRequest{}
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListAvailabilityZonesRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListAvailabilityZonesRequest) ProtoMessage() {}
-
-func (x *ListAvailabilityZonesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListAvailabilityZonesRequest.ProtoReflect.Descriptor instead.
-func (*ListAvailabilityZonesRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *ListAvailabilityZonesRequest) GetRegionId() string {
-	if x != nil {
-		return x.RegionId
-	}
-	return ""
-}
-
-type ListAvailabilityZonesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Zones         []*Zone                `protobuf:"bytes,1,rep,name=zones,proto3" json:"zones,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListAvailabilityZonesResponse) Reset() {
-	*x = ListAvailabilityZonesResponse{}
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListAvailabilityZonesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListAvailabilityZonesResponse) ProtoMessage() {}
-
-func (x *ListAvailabilityZonesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListAvailabilityZonesResponse.ProtoReflect.Descriptor instead.
-func (*ListAvailabilityZonesResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *ListAvailabilityZonesResponse) GetZones() []*Zone {
-	if x != nil {
-		return x.Zones
-	}
-	return nil
-}
-
-type GetAvailabilityZoneRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetAvailabilityZoneRequest) Reset() {
-	*x = GetAvailabilityZoneRequest{}
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetAvailabilityZoneRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetAvailabilityZoneRequest) ProtoMessage() {}
-
-func (x *GetAvailabilityZoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetAvailabilityZoneRequest.ProtoReflect.Descriptor instead.
-func (*GetAvailabilityZoneRequest) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *GetAvailabilityZoneRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type GetAvailabilityZoneResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Zone          *Zone                  `protobuf:"bytes,1,opt,name=zone,proto3" json:"zone,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetAvailabilityZoneResponse) Reset() {
-	*x = GetAvailabilityZoneResponse{}
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetAvailabilityZoneResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetAvailabilityZoneResponse) ProtoMessage() {}
-
-func (x *GetAvailabilityZoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_enum_api_v1_region_service_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetAvailabilityZoneResponse.ProtoReflect.Descriptor instead.
-func (*GetAvailabilityZoneResponse) Descriptor() ([]byte, []int) {
-	return file_enum_api_v1_region_service_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *GetAvailabilityZoneResponse) GetZone() *Zone {
-	if x != nil {
-		return x.Zone
-	}
-	return nil
-}
-
 var File_enum_api_v1_region_service_proto protoreflect.FileDescriptor
 
 const file_enum_api_v1_region_service_proto_rawDesc = "" +
 	"\n" +
-	" enum/api/v1/region_service.proto\x12\venum.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bopenapiv3/annotations.proto\x1a\x1denum/api/v1/constraints.proto\x1a\x19enum/api/v1/options.proto\x1a\x18enum/api/v1/region.proto\"\x14\n" +
+	" enum/api/v1/region_service.proto\x12\venum.api.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1denum/api/v1/constraints.proto\x1a\x19enum/api/v1/options.proto\x1a\x18enum/api/v1/region.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bopenapiv3/annotations.proto\"\x14\n" +
 	"\x12ListRegionsRequest\"D\n" +
 	"\x13ListRegionsResponse\x12-\n" +
-	"\aregions\x18\x01 \x03(\v2\x13.enum.api.v1.RegionR\aregions\"3\n" +
-	"\x10GetRegionRequest\x12\x1f\n" +
-	"\x02id\x18\x01 \x01(\tB\x0f\xbaH\fr\n" +
-	"\xb0\x89'\x01\x92\x02\x03fraR\x02id\"@\n" +
+	"\aregions\x18\x01 \x03(\v2\x13.enum.api.v1.RegionR\aregions\"-\n" +
+	"\x10GetRegionRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04\xc0\x88'\x01R\x02id\"@\n" +
 	"\x11GetRegionResponse\x12+\n" +
-	"\x06region\x18\x01 \x01(\v2\x13.enum.api.v1.RegionR\x06region\"O\n" +
-	"\x1cListAvailabilityZonesRequest\x12/\n" +
-	"\tregion_id\x18\x01 \x01(\tB\x12\xbaH\x0f\xd8\x01\x01r\n" +
-	"\xb0\x89'\x01\x92\x02\x03fraR\bregionId\"H\n" +
-	"\x1dListAvailabilityZonesResponse\x12'\n" +
-	"\x05zones\x18\x01 \x03(\v2\x11.enum.api.v1.ZoneR\x05zones\"?\n" +
-	"\x1aGetAvailabilityZoneRequest\x12!\n" +
-	"\x02id\x18\x01 \x01(\tB\x11\xbaH\x0er\f\xb8\x89'\x01\x92\x02\x05fra-aR\x02id\"D\n" +
-	"\x1bGetAvailabilityZoneResponse\x12%\n" +
-	"\x04zone\x18\x01 \x01(\v2\x11.enum.api.v1.ZoneR\x04zone2\xed\x05\n" +
-	"\rRegionService\x12\xa0\x01\n" +
-	"\vListRegions\x12\x1f.enum.api.v1.ListRegionsRequest\x1a .enum.api.v1.ListRegionsResponse\"N\xbaG\x0e\x12\fList Regions\x80\xb5\x18\x01\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02+:\x01*\"&/enum.api.v1.RegionService/ListRegions\x12\x96\x01\n" +
-	"\tGetRegion\x12\x1d.enum.api.v1.GetRegionRequest\x1a\x1e.enum.api.v1.GetRegionResponse\"J\xbaG\f\x12\n" +
-	"Get Region\x80\xb5\x18\x01\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02):\x01*\"$/enum.api.v1.RegionService/GetRegion\x12\xd3\x01\n" +
-	"\x15ListAvailabilityZones\x12).enum.api.v1.ListAvailabilityZonesRequest\x1a*.enum.api.v1.ListAvailabilityZonesResponse\"c\xbaG\x19\x12\x17List Availability Zones\x80\xb5\x18\x01\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x025:\x01*\"0/enum.api.v1.RegionService/ListAvailabilityZones\x12\xc9\x01\n" +
-	"\x13GetAvailabilityZone\x12'.enum.api.v1.GetAvailabilityZoneRequest\x1a(.enum.api.v1.GetAvailabilityZoneResponse\"_\xbaG\x17\x12\x15Get Availability Zone\x80\xb5\x18\x01\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x023:\x01*\"./enum.api.v1.RegionService/GetAvailabilityZoneB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
+	"\x06region\x18\x01 \x01(\v2\x13.enum.api.v1.RegionR\x06region2\xc1\a\n" +
+	"\rRegionService\x12\xc5\x03\n" +
+	"\vListRegions\x12\x1f.enum.api.v1.ListRegionsRequest\x1a .enum.api.v1.ListRegionsResponse\"\xf2\x02\xbaG\xb5\x02\x12\fList RegionsB\xa4\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02+:\x01*\"&/enum.api.v1.RegionService/ListRegions\x12\xe7\x03\n" +
+	"\tGetRegion\x12\x1d.enum.api.v1.GetRegionRequest\x1a\x1e.enum.api.v1.GetRegionResponse\"\x9a\x03\xbaG\xdf\x02\x12\n" +
+	"Get RegionB\xd0\x02\x121\n" +
+	"\x03400\x12*\x12(\n" +
+	"&#/components/responses/InvalidArgument\x121\n" +
+	"\x03401\x12*\x12(\n" +
+	"&#/components/responses/Unauthenticated\x122\n" +
+	"\x03403\x12+\x12)\n" +
+	"'#/components/responses/PermissionDenied\x12*\n" +
+	"\x03404\x12#\x12!\n" +
+	"\x1f#/components/responses/NotFound\x12-\n" +
+	"\x03429\x12&\x12$\n" +
+	"\"#/components/responses/RateLimited\x12*\n" +
+	"\x03500\x12#\x12!\n" +
+	"\x1f#/components/responses/Internal\x12-\n" +
+	"\x03503\x12&\x12$\n" +
+	"\"#/components/responses/Unavailable\x92\xb5\x18\x04read\x82\xd3\xe4\x93\x02):\x01*\"$/enum.api.v1.RegionService/GetRegionB<Z:git.enum.land/enum/enum/proto-gen-go/gen/enum/api/v1;apiv1b\x06proto3"
 
 var (
 	file_enum_api_v1_region_service_proto_rawDescOnce sync.Once
@@ -411,37 +247,26 @@ func file_enum_api_v1_region_service_proto_rawDescGZIP() []byte {
 	return file_enum_api_v1_region_service_proto_rawDescData
 }
 
-var file_enum_api_v1_region_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_enum_api_v1_region_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_enum_api_v1_region_service_proto_goTypes = []any{
-	(*ListRegionsRequest)(nil),            // 0: enum.api.v1.ListRegionsRequest
-	(*ListRegionsResponse)(nil),           // 1: enum.api.v1.ListRegionsResponse
-	(*GetRegionRequest)(nil),              // 2: enum.api.v1.GetRegionRequest
-	(*GetRegionResponse)(nil),             // 3: enum.api.v1.GetRegionResponse
-	(*ListAvailabilityZonesRequest)(nil),  // 4: enum.api.v1.ListAvailabilityZonesRequest
-	(*ListAvailabilityZonesResponse)(nil), // 5: enum.api.v1.ListAvailabilityZonesResponse
-	(*GetAvailabilityZoneRequest)(nil),    // 6: enum.api.v1.GetAvailabilityZoneRequest
-	(*GetAvailabilityZoneResponse)(nil),   // 7: enum.api.v1.GetAvailabilityZoneResponse
-	(*Region)(nil),                        // 8: enum.api.v1.Region
-	(*Zone)(nil),                          // 9: enum.api.v1.Zone
+	(*ListRegionsRequest)(nil),  // 0: enum.api.v1.ListRegionsRequest
+	(*ListRegionsResponse)(nil), // 1: enum.api.v1.ListRegionsResponse
+	(*GetRegionRequest)(nil),    // 2: enum.api.v1.GetRegionRequest
+	(*GetRegionResponse)(nil),   // 3: enum.api.v1.GetRegionResponse
+	(*Region)(nil),              // 4: enum.api.v1.Region
 }
 var file_enum_api_v1_region_service_proto_depIdxs = []int32{
-	8, // 0: enum.api.v1.ListRegionsResponse.regions:type_name -> enum.api.v1.Region
-	8, // 1: enum.api.v1.GetRegionResponse.region:type_name -> enum.api.v1.Region
-	9, // 2: enum.api.v1.ListAvailabilityZonesResponse.zones:type_name -> enum.api.v1.Zone
-	9, // 3: enum.api.v1.GetAvailabilityZoneResponse.zone:type_name -> enum.api.v1.Zone
-	0, // 4: enum.api.v1.RegionService.ListRegions:input_type -> enum.api.v1.ListRegionsRequest
-	2, // 5: enum.api.v1.RegionService.GetRegion:input_type -> enum.api.v1.GetRegionRequest
-	4, // 6: enum.api.v1.RegionService.ListAvailabilityZones:input_type -> enum.api.v1.ListAvailabilityZonesRequest
-	6, // 7: enum.api.v1.RegionService.GetAvailabilityZone:input_type -> enum.api.v1.GetAvailabilityZoneRequest
-	1, // 8: enum.api.v1.RegionService.ListRegions:output_type -> enum.api.v1.ListRegionsResponse
-	3, // 9: enum.api.v1.RegionService.GetRegion:output_type -> enum.api.v1.GetRegionResponse
-	5, // 10: enum.api.v1.RegionService.ListAvailabilityZones:output_type -> enum.api.v1.ListAvailabilityZonesResponse
-	7, // 11: enum.api.v1.RegionService.GetAvailabilityZone:output_type -> enum.api.v1.GetAvailabilityZoneResponse
-	8, // [8:12] is the sub-list for method output_type
-	4, // [4:8] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	4, // 0: enum.api.v1.ListRegionsResponse.regions:type_name -> enum.api.v1.Region
+	4, // 1: enum.api.v1.GetRegionResponse.region:type_name -> enum.api.v1.Region
+	0, // 2: enum.api.v1.RegionService.ListRegions:input_type -> enum.api.v1.ListRegionsRequest
+	2, // 3: enum.api.v1.RegionService.GetRegion:input_type -> enum.api.v1.GetRegionRequest
+	1, // 4: enum.api.v1.RegionService.ListRegions:output_type -> enum.api.v1.ListRegionsResponse
+	3, // 5: enum.api.v1.RegionService.GetRegion:output_type -> enum.api.v1.GetRegionResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_enum_api_v1_region_service_proto_init() }
@@ -458,7 +283,7 @@ func file_enum_api_v1_region_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_enum_api_v1_region_service_proto_rawDesc), len(file_enum_api_v1_region_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
